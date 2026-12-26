@@ -1,0 +1,237 @@
+/* @block nav */
+/* Barre dans le flux par défaut. Le cadre persistant du site est défini plus bas.
+   Le bouton « Menu » commande la liste sous 640 px, dès que la place manque ou avec --compact. */
+.yk-nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;column-gap:var(--yk-space-6);min-height:var(--yk-size-control-md)}
+.yk-nav__brand{display:inline-flex;align-items:center;min-height:var(--yk-size-target-min);color:var(--yk-text);text-decoration:none}
+.yk-nav__start{display:flex;align-items:center;gap:var(--yk-space-2)}
+.yk-nav__toggle{display:none}
+.yk-nav__list{display:flex;flex-wrap:wrap;align-items:center;column-gap:var(--yk-space-6);margin:0;padding:0;list-style:none}
+.yk-nav__link{display:inline-flex;align-items:center;min-height:var(--yk-size-target-min);font-family:var(--yk-font-text);font-size:var(--yk-text-ui);line-height:var(--yk-leading-ui);letter-spacing:var(--yk-tracking-ui);font-weight:var(--yk-weight-medium);color:var(--yk-text);text-decoration:none;text-decoration-thickness:var(--yk-border-width-underline);transition:color var(--yk-duration-hover) var(--yk-ease-out)}
+/* Contact : le soulignement bleu des liens. La page ouverte : gras, pastille bleu
+   pâle, le même signe que le lien courant de la barre latérale. */
+.yk-nav__link--contact{text-decoration-line:underline;text-decoration-color:var(--yk-action);text-underline-offset:var(--yk-space-1)}
+.yk-nav__link[aria-current=page]{min-height:var(--yk-size-control-sm);padding:0 var(--yk-space-3);border-radius:var(--yk-radius-sm);background:var(--yk-action-tint);color:var(--yk-action);font-weight:var(--yk-weight-semibold)}
+/* survol : la couleur change, rien ne bouge */
+@media (hover:hover) and (pointer:fine){.yk-nav__link:hover{color:var(--yk-action)}}
+.yk-nav__link[data-state=hover]{color:var(--yk-action)}
+.yk-nav__brand:focus-visible,.yk-nav__link:focus-visible,.yk-nav__link[data-state=focus]{outline:var(--yk-border-width-underline) solid var(--yk-focus);outline-offset:2px}
+/* repli · sous 640 px */
+@media (width < 640px){.yk-nav__start+.yk-nav__list{display:none}}
+@media (max-width:639px){
+.yk-nav__toggle{display:inline-grid}
+.yk-nav__list{flex-basis:100%;flex-direction:column;align-items:stretch;margin-top:var(--yk-space-2);border-top:var(--yk-border-width-hairline) solid var(--yk-border)}
+.yk-nav__toggle:not([hidden])+.yk-nav__list{display:none}
+.yk-nav__toggle[aria-expanded=true]+.yk-nav__list{display:flex}
+.yk-nav__link{display:flex;border-bottom:var(--yk-border-width-hairline) solid var(--yk-border)}
+}
+/* Le même repli sert au débordement et à la variante forcée. */
+.yk-nav:is(.yk-nav--compact,[data-yk-folded]) .yk-nav__start+.yk-nav__list{display:none}
+.yk-nav:is(.yk-nav--compact,[data-yk-folded]) .yk-nav__toggle{display:inline-grid}
+.yk-nav:is(.yk-nav--compact,[data-yk-folded]) .yk-nav__list{flex-basis:100%;flex-direction:column;align-items:stretch;margin-top:var(--yk-space-2);border-top:var(--yk-border-width-hairline) solid var(--yk-border)}
+.yk-nav:is(.yk-nav--compact,[data-yk-folded]) .yk-nav__toggle:not([hidden])+.yk-nav__list{display:none}
+.yk-nav:is(.yk-nav--compact,[data-yk-folded]) .yk-nav__toggle[aria-expanded=true]+.yk-nav__list{display:flex}
+.yk-nav:is(.yk-nav--compact,[data-yk-folded]) .yk-nav__link{display:flex;border-bottom:var(--yk-border-width-hairline) solid var(--yk-border)}
+/* sans JavaScript · le bouton est posé avec l'attribut `hidden`, qu'un script
+   retire : sans script, il reste caché et la liste reste dépliée, un lien par ligne. */
+.yk-nav .yk-nav__toggle[hidden]{display:none}
+
+@media screen {
+/* Le cadre réserve la hauteur au repos, même quand la barre se resserre. */
+html:has(.yk-nav-frame) {
+  --yk-nav-hauteur: calc(var(--yk-size-control-md) + var(--yk-space-6) + 2 * var(--yk-border-width-hairline));
+  scroll-padding-top: calc(var(--yk-nav-hauteur) + var(--yk-space-3));
+}
+.yk-nav-frame {
+  position: sticky;
+  top: 0;
+  z-index: var(--yk-z-dropdown);
+  height: calc(var(--yk-nav-hauteur) + var(--yk-space-5));
+  padding-top: var(--yk-space-5);
+  pointer-events: none;
+}
+.yk-nav-frame .yk-nav {
+  pointer-events: auto;
+  padding: var(--yk-space-3) var(--yk-space-5);
+  border: var(--yk-border-width-hairline) solid transparent;
+  border-radius: var(--yk-radius-2xl);
+  column-gap: var(--yk-space-3);
+}
+.yk-nav-frame .yk-nav:not(.yk-glass *, .yk-nav--glass) {
+  background: var(--yk-bg);
+  transition: background-color var(--yk-duration-fade), border-color var(--yk-duration-fade);
+}
+:is(.yk-nav-frame[data-defile], .yk-nav-frame:has([aria-expanded=true])) .yk-nav:not(.yk-glass *, .yk-nav--glass) {
+  background: var(--yk-surface);
+  border-color: var(--yk-border);
+}
+@media (forced-colors: active) {
+  .yk-nav-frame .yk-nav:not(.yk-nav--glass) { background: Canvas; border-color: CanvasText; }
+}
+.yk-nav-frame[data-defile] { padding-top: var(--yk-space-2); }
+.yk-nav-frame[data-defile] .yk-nav:not(.yk-nav--glass) {
+  padding-block: var(--yk-space-2);
+  border-radius: var(--yk-radius-xl);
+}
+.yk-nav-frame .yk-nav__list { position: relative; --yk-nav-debut: 0px; --yk-nav-largeur: 0px; gap: var(--yk-space-1); }
+.yk-nav-frame .yk-nav__link {
+  position: relative;
+  min-height: var(--yk-size-target-min);
+  font-weight: var(--yk-weight-medium);
+  padding-inline: var(--yk-space-3);
+}
+@media (min-width: 640px) and (forced-colors: none) {
+  .yk-nav-frame .yk-nav:not(.yk-nav--compact, [data-yk-folded]) .yk-nav__link[aria-current] { background: transparent; }
+  .yk-nav-frame .yk-nav:not(.yk-nav--compact, [data-yk-folded]) .yk-nav__list:has([aria-current])::before {
+    content: "";
+    position: absolute;
+    top: var(--yk-space-1);
+    height: var(--yk-size-control-sm);
+    border-radius: var(--yk-radius-sm);
+    background-color: var(--yk-action-tint);
+    left: var(--yk-nav-debut);
+    width: var(--yk-nav-largeur);
+  }
+}
+@media (max-width: 767px) {
+  .yk-nav-frame .yk-nav:not(.yk-nav--glass) { padding-inline: var(--yk-space-3); }
+  .yk-nav-frame .yk-nav__link { padding-inline: var(--yk-space-2); }
+}
+.yk-nav__actions { display: flex; align-items: center; gap: var(--yk-space-2); }
+@media (max-width: 639px) {
+  .yk-nav-frame { height: calc(var(--yk-nav-hauteur) + var(--yk-space-3)); padding-top: var(--yk-space-3); }
+}
+.yk-nav:not([data-yk-folded]):has(.yk-nav__exit) > .yk-nav__list { margin-inline-start: auto; }
+.yk-nav__exit { text-decoration: none; }
+@media (min-width: 768px) {
+  .yk-tooltip:has(> .yk-nav__exit) .yk-tooltip__bubble { display: none; }
+}
+@media (max-width: 767px) {
+  .yk-nav .yk-nav__exit { width: var(--yk-size-control-sm); padding: 0; }
+  .yk-nav__exit > span { display: none; }
+  .yk-nav[data-yk-folded] .yk-nav__exit { width: var(--yk-size-control-md); }
+}
+.yk-nav[data-yk-folded] .yk-nav__exit {
+  min-height: var(--yk-size-control-md);
+  border-radius: var(--yk-radius-md);
+}
+.yk-nav[data-yk-folded]:has(.yk-nav__exit) { display: grid; grid-template-columns: 1fr auto auto; }
+.yk-nav[data-yk-folded]:has(.yk-nav__exit) > .yk-nav__list { grid-column: 1 / -1; }
+.yk-nav-frame .yk-nav[data-yk-folded]:has(.yk-nav__actions):has(.yk-nav__toggle:not([hidden])) { grid-template-columns: 1fr auto auto; }
+.yk-nav__actions { grid-row: 1; grid-column: 2; }
+.yk-nav:has(.yk-nav__actions) .yk-nav__toggle { grid-column: 3; grid-row: 1; }
+.yk-nav-frame .yk-nav[data-yk-folded]:has(.yk-nav__toggle:not([hidden])) {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-rows: var(--yk-size-control-md) 0fr;
+}
+.yk-nav-frame .yk-nav[data-yk-folded]:has(.yk-nav__toggle[aria-expanded=true]) { grid-template-rows: var(--yk-size-control-md) 1fr; }
+.yk-nav-frame [data-yk-folded] .yk-nav__toggle:not([hidden]) + .yk-nav__list {
+  grid-column: 1 / -1;
+  align-self: stretch;
+  display: block;
+  margin: 0;
+  border: none;
+  min-height: 0;
+  max-height: calc(100dvh - var(--yk-nav-hauteur) - var(--yk-space-6));
+  overflow: auto;
+  overscroll-behavior: contain;
+  transition: opacity var(--yk-duration-popover) var(--yk-ease-in-out), visibility var(--yk-duration-popover);
+}
+.yk-nav-frame [data-yk-folded] .yk-nav__toggle[aria-expanded=false] + .yk-nav__list {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  interactivity: inert;
+}
+.yk-nav-frame [data-yk-folded] .yk-nav__list > li:first-child { padding-top: var(--yk-space-2); }
+.yk-nav-frame [data-yk-folded] .yk-nav__link { border-bottom: none; }
+.yk-nav-frame [data-yk-folded] .yk-nav__toggle { padding-inline: var(--yk-space-3); min-width: calc(2 * var(--yk-size-control-md)); }
+@media (min-width: 640px) {
+  .yk-nav[data-yk-ready]:not([data-yk-folded]) > .yk-nav__toggle + .yk-nav__list {
+    flex-wrap: nowrap;
+    width: max-content;
+    flex: none;
+  }
+}
+.yk-nav[data-yk-folded] .yk-nav__toggle + .yk-nav__list[data-yk-measure] {
+  display: flex;
+  flex-flow: row nowrap;
+  width: max-content;
+  flex: none;
+  position: absolute;
+  visibility: hidden;
+  overflow: visible;
+}
+.yk-nav[data-yk-folded] > :is(.yk-nav__brand, .yk-nav__actions) { justify-self: start; }
+.yk-nav [data-yk-measure] .yk-nav__group { display: inline-flex; }
+.yk-nav [data-yk-measure] .yk-nav__group > .yk-menu__list { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .yk-nav-frame { transition: padding-top var(--yk-duration-fade) var(--yk-ease-in-out); }
+  .yk-nav-frame .yk-nav, .yk-nav-frame .yk-nav:not(.yk-glass *, .yk-nav--glass) {
+    transition-property: padding-block, border-radius, border-color, background-color, grid-template-rows;
+    transition-duration: var(--yk-duration-fade), var(--yk-duration-fade), var(--yk-duration-fade),
+      var(--yk-duration-fade), var(--yk-duration-popover);
+    transition-timing-function: var(--yk-ease-in-out);
+  }
+  .yk-nav-frame .yk-nav__list:not([data-instant])::before {
+    transition: left var(--yk-duration-panel) var(--yk-ease-in-out), width var(--yk-duration-panel) var(--yk-ease-in-out);
+  }
+}
+}
+/* Un groupe garde la même pastille quand on passe d’une offre à l’autre. */
+.yk-nav .yk-nav__group .yk-menu__trigger {
+  border: none;
+  background: transparent;
+  border-radius: var(--yk-radius-sm);
+  gap: var(--yk-space-1);
+  padding-block: 0;
+  cursor: pointer;
+}
+.yk-nav .yk-nav__group:has([aria-current=page]) .yk-menu__trigger,
+.yk-nav .yk-menu__trigger[aria-expanded=true],
+.yk-nav .yk-menu__item[aria-current] { color: var(--yk-action); }
+.yk-nav__group > .yk-menu__list { list-style: none; }
+/* Le centrage reste propre aux groupes flottants, même après compilation du CSS. */
+.yk-nav .yk-nav__group:not(.yk-nav__group--inline) > .yk-menu__list {
+  top: calc(100% + var(--yk-space-4));
+  left: 50%;
+  transform: translateX(-50%);
+  transform-origin: center calc(-1 * var(--yk-space-4));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .yk-nav .yk-nav__group:not(.yk-nav__group--inline, [data-open]) > .yk-menu__list {
+    transform: translateX(-50%) scale(.88);
+  }
+}
+.yk-nav__group--inline.yk-menu { display: grid; grid-template-rows: auto 0fr; }
+.yk-nav__group--inline[data-open] { grid-template-rows: auto 1fr; }
+.yk-nav__group--inline .yk-menu__trigger { justify-content: space-between; }
+.yk-nav .yk-nav__group--inline:has([aria-current=page]) .yk-menu__trigger { background: var(--yk-action-tint); }
+.yk-nav .yk-nav__group--inline.yk-menu > .yk-menu__list {
+  position: static;
+  transform: none;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  max-height: none;
+  overflow: hidden;
+  padding: 0 0 0 var(--yk-space-3);
+  border: none;
+  background: transparent;
+}
+.yk-nav__group--inline .yk-menu__item { min-height: var(--yk-size-target-min); }
+@media (prefers-reduced-motion: no-preference) {
+  .yk-nav__group--inline:not([data-instant]) { transition: grid-template-rows var(--yk-duration-popover) var(--yk-ease-in-out); }
+}
+/* Sans script, tous les liens restent accessibles, y compris ceux des groupes. */
+.yk-nav[data-yk-nav]:not([data-yk-ready]) .yk-nav__group > button { display: none; }
+.yk-nav[data-yk-nav]:not([data-yk-ready]) .yk-nav__group > .yk-menu__list {
+  position: static;
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+  min-width: 0;
+  max-width: 100%;
+}
+/* @endblock */

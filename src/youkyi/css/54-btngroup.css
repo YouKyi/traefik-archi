@@ -1,0 +1,72 @@
+/* @block btngroup */
+/* Groupe de boutons · des boutons (.yk-btn) qui vont ensemble, dans un
+   role="group" nommé. Accolés (par défaut), leurs filets se recouvrent et
+   seuls les coins extérieurs gardent leur rayon ; le bouton survolé, appuyé
+   ou qui a le focus passe devant ses voisins. En colonne étroite, un libellé
+   passe à la ligne dans son bouton, comme dans un segment. Espacés, ils sont à 8 px et
+   passent à la ligne quand la place manque.
+   Contrôle segmenté · un choix exclusif parmi deux à cinq : des boutons radio
+   natifs, invisibles, sous des segments accolés. Le segment choisi passe en
+   bleu d'action plein, texte blanc ; les flèches passent d'un segment à
+   l'autre, comme le veut le navigateur. */
+.yk-btngroup{display:inline-flex;flex-wrap:wrap;gap:var(--yk-space-2);max-width:100%;vertical-align:middle}
+.yk-btngroup--attached{flex-wrap:nowrap;gap:0}
+/* en colonne étroite, un libellé passe à la ligne dans son bouton, coupé à la française
+   s'il le faut (le document est en `lang="fr"`) : rien ne se chevauche */
+.yk-btngroup--attached>.yk-btn{position:relative;min-width:0;padding-block:var(--yk-space-2);white-space:normal;overflow-wrap:anywhere;-webkit-hyphens:auto;hyphens:auto;text-wrap:balance}
+.yk-btngroup--attached>.yk-btn--xs{padding-block:var(--yk-space-1)}
+.yk-btngroup--attached>.yk-btn:not(:first-child){margin-left:calc(var(--yk-border-width-hairline) * -1);border-top-left-radius:0;border-bottom-left-radius:0}
+.yk-btngroup--attached>.yk-btn:not(:last-child){border-top-right-radius:0;border-bottom-right-radius:0}
+/* le filet d'un bouton actif recouvre celui d'un voisin désactivé ; survol, appui et focus passent devant tout */
+.yk-btngroup--attached>.yk-btn:not(:disabled,[aria-disabled=true]){z-index:1}
+.yk-btngroup--attached>.yk-btn:is(:active,:focus-visible,[data-state]){z-index:2}
+@media (hover:hover) and (pointer:fine){.yk-btngroup--attached>.yk-btn:hover{z-index:2}}
+.yk-btngroup--block{display:flex;width:100%}
+.yk-btngroup--block>.yk-btn{flex:1 1 0}
+/* contrôle segmenté */
+.yk-segmented{min-width:0;margin:0;padding:0;border:0}
+.yk-segmented__legend{margin-bottom:var(--yk-space-2);padding:0;font-family:var(--yk-font-text);font-size:var(--yk-text-small);line-height:var(--yk-leading-small);letter-spacing:var(--yk-tracking-small);font-weight:var(--yk-weight-medium);color:var(--yk-text)}
+.yk-segmented:disabled .yk-segmented__legend{color:var(--yk-disabled-text)}
+.yk-segmented__track{display:inline-flex;max-width:100%;vertical-align:middle}
+.yk-segmented--block .yk-segmented__track{display:flex;width:100%}
+.yk-segmented--block .yk-segmented__option{flex:1 1 0}
+.yk-segmented__option{position:relative;display:flex;min-width:0;cursor:pointer;-webkit-user-select:none;user-select:none}
+/* 36 et 28 px dessinés, 44 px de zone cliquable, comme .yk-btn--sm */
+.yk-segmented__option::before{content:"";position:absolute;inset:calc((100% - var(--yk-size-target-min)) / 2) 0}
+.yk-segmented__option+.yk-segmented__option{margin-left:calc(var(--yk-border-width-hairline) * -1)}
+.yk-segmented__input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none}
+.yk-segmented__face{position:relative;display:inline-flex;flex:1;align-items:center;justify-content:center;gap:var(--yk-space-2);min-width:0;min-height:var(--yk-size-control-md);padding:0 var(--yk-space-5);border:var(--yk-border-width-hairline) solid var(--yk-border-control);border-radius:0;background:var(--yk-surface);color:var(--yk-text);font-family:var(--yk-font-text);font-size:var(--yk-text-ui);line-height:var(--yk-leading-ui);letter-spacing:var(--yk-tracking-ui);font-weight:var(--yk-weight-medium);text-align:center;white-space:normal;overflow-wrap:anywhere;-webkit-hyphens:auto;hyphens:auto;text-wrap:balance;padding-block:var(--yk-space-2);transition:transform var(--yk-duration-press) var(--yk-ease-out),background-color var(--yk-duration-hover) var(--yk-ease-out),border-color var(--yk-duration-hover) var(--yk-ease-out),color var(--yk-duration-hover) var(--yk-ease-out)}
+.yk-segmented__option:first-child .yk-segmented__face{border-radius:var(--yk-radius-md) 0 0 var(--yk-radius-md)}
+.yk-segmented__option:last-child .yk-segmented__face{border-radius:0 var(--yk-radius-md) var(--yk-radius-md) 0}
+.yk-segmented__option:only-child .yk-segmented__face{border-radius:var(--yk-radius-md)}
+.yk-segmented__icon{display:inline-flex;flex:none}
+.yk-segmented__icon svg{display:block;width:var(--yk-size-icon-sm);height:var(--yk-size-icon-sm);fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* survol (pointeur fin) : le contour passe en encre */
+@media (hover:hover) and (pointer:fine){
+.yk-segmented__option:hover .yk-segmented__input:enabled:not(:checked)+.yk-segmented__face{z-index:1;border-color:var(--yk-border-strong)}
+}
+.yk-segmented__option[data-state=hover] .yk-segmented__face{z-index:1;border-color:var(--yk-border-strong)}
+/* choisi : bleu d'action plein, texte blanc */
+.yk-segmented__input:checked+.yk-segmented__face{z-index:1;border-color:var(--yk-action);background:var(--yk-action);color:var(--yk-on-action)}
+/* appui : le segment descend à 97 % */
+.yk-segmented__option:active .yk-segmented__input:enabled+.yk-segmented__face,.yk-segmented__option[data-state=active] .yk-segmented__face{transform:scale(var(--yk-press-scale))}
+/* focus clavier : trait de 2 px, décalé de 2 px, devant les voisins */
+.yk-segmented__input:focus-visible+.yk-segmented__face,.yk-segmented__option[data-state=focus] .yk-segmented__face{z-index:2;outline:var(--yk-border-width-underline) solid var(--yk-focus);outline-offset:2px}
+/* désactivé : papier et filet clair, ou aplat gris si choisi, texte en gris discret
+   (4,5:1 sur l'aplat ; le gris désactivé n'y faisait que 2,96:1) */
+.yk-segmented__option:has(.yk-segmented__input:disabled){cursor:not-allowed}
+.yk-segmented__input:disabled+.yk-segmented__face{border-color:var(--yk-border);background:var(--yk-bg);color:var(--yk-disabled-text)}
+.yk-segmented__input:disabled:checked+.yk-segmented__face{border-color:var(--yk-disabled-bg);background:var(--yk-disabled-bg);color:var(--yk-text-subtle)}
+/* tailles : 36 et 28 px */
+.yk-segmented--sm .yk-segmented__face{min-height:var(--yk-size-control-sm);padding:var(--yk-space-2) var(--yk-space-4);font-size:var(--yk-text-small);line-height:var(--yk-leading-small);letter-spacing:var(--yk-tracking-small)}
+.yk-segmented--xs .yk-segmented__face{min-height:var(--yk-size-control-xs);padding:var(--yk-space-1) var(--yk-space-3);gap:var(--yk-space-1);font-size:var(--yk-text-small);line-height:var(--yk-leading-small);letter-spacing:var(--yk-tracking-small)}
+.yk-segmented:is(.yk-segmented--sm,.yk-segmented--xs) .yk-segmented__option:first-child .yk-segmented__face{border-radius:var(--yk-radius-sm) 0 0 var(--yk-radius-sm)}
+.yk-segmented:is(.yk-segmented--sm,.yk-segmented--xs) .yk-segmented__option:last-child .yk-segmented__face{border-radius:0 var(--yk-radius-sm) var(--yk-radius-sm) 0}
+.yk-segmented:is(.yk-segmented--sm,.yk-segmented--xs) .yk-segmented__option:only-child .yk-segmented__face{border-radius:var(--yk-radius-sm)}
+/* sous 640 px, les marges intérieures se resserrent à 12 px pour que quatre
+   segments ou trois boutons tiennent sur 343 px */
+@media (max-width:639px){
+.yk-btngroup--attached>.yk-btn:not(.yk-btn--icon){padding-inline:var(--yk-space-3)}
+.yk-segmented__face{padding-inline:var(--yk-space-3)}
+}
+/* @endblock */

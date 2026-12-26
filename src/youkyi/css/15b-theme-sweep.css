@@ -1,0 +1,20 @@
+/* @block theme-sweep */
+/* Passage d'un thème à l'autre · l'ombre de la planète traverse la page : la nuit descend du
+   haut, le jour se lève du bas, une pénombre au bord. 900 ms, au choix d'un thème seulement.
+   Réservé à la vitrine (`sweep` de ThemeSwitch). Seul masque en dégradé du système. */
+@property --yk-sweep-reach { syntax: "<length>"; inherits: true; initial-value: 0px; }
+html[data-sweep] { --yk-sweep-edge: calc(var(--yk-space-16) * 2); }
+html[data-sweep=night] { --yk-sweep-from: -120vmax; }
+html[data-sweep=day] { --yk-sweep-from: calc(100% + 120vmax); }
+html[data-sweep]::view-transition { pointer-events: none; }
+/* la page prend ses couleurs d'arrivée tout de suite : l'ombre seule fait le passage. Un dessin
+   garde le sien : c'est à la fin de son fondu d'une milliseconde qu'il se repeint. */
+html[data-sweep] :not(canvas), html[data-sweep] ::before, html[data-sweep] ::after { transition: none !important; }
+html[data-sweep]::view-transition-old(root),
+html[data-sweep]::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+html[data-sweep]::view-transition-new(root) {
+  mask: radial-gradient(circle at 50% var(--yk-sweep-from), black calc(120vmax + var(--yk-sweep-reach) - var(--yk-sweep-edge)), transparent calc(120vmax + var(--yk-sweep-reach)));
+  animation: yk-theme-sweep calc(var(--yk-duration-nav-close) * 3) cubic-bezier(.4, .1, .4, 1) both;
+}
+@keyframes yk-theme-sweep { from { --yk-sweep-reach: 0px; } to { --yk-sweep-reach: calc(100vh + 12vw + var(--yk-sweep-edge)); } }
+/* @endblock */

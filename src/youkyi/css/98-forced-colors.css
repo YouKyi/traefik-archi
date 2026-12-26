@@ -1,0 +1,236 @@
+/* @block forced-colors */
+/* Couleurs forcées (contraste élevé de Windows) · le navigateur remplace les
+   fonds par Canvas, les textes et les filets par CanvasText : tout état porté
+   par un aplat disparaît, et un filet transparent devient visible. Ce bloc ne
+   rend que ce qui se perd : choisi ou courant en Highlight / HighlightText,
+   coché, rempli ou passé en CanvasText, désactivé en GrayText. Seuls les mots-clés
+   de couleurs système y sont écrits ; le navigateur les garde tels quels.
+   `forced-color-adjust: none` ne sert qu'à un aplat qui porte du texte (sinon
+   le navigateur pose un pavé Canvas derrière les lettres), et là où un réglage
+   d'auteur doit survivre (le champ invisible du code à usage unique, les
+   marques de série des graphiques, le trait transparent des onglets) ; ces
+   éléments-là écrivent leur contour de focus en CanvasText.
+   Ailleurs, le focus reste celui du navigateur, en CanvasText. Rien ne change
+   hors de ce mode. */
+@media (forced-colors: active) {
+
+/* Icônes et logo · dans Chromium, un SVG garde la couleur posée par l'auteur :
+   le Y et les icônes en encre disparaissent sur fond noir. On les rend au
+   navigateur (couleur du texte autour, lien compris). Les tracés de données
+   (graphique, mini-courbes) gardent leurs couleurs de série, et le Y en
+   filigrane des articles reste ton sur ton : rendu au navigateur, il
+   deviendrait un grand aplat de la couleur des liens. */
+svg:not(.yk-chart__svg, .yk-metric__spark, .yk-stat__spark, .yk-article__mark) { forced-color-adjust: auto; }
+
+/* Bouton · le principal se remplit en couleur de bouton inversée ; la classe
+   répétée le fait passer devant les états survol et appui. Désactivé en gris. */
+.yk-btn.yk-btn--primary.yk-btn--primary:not(:disabled, [aria-disabled="true"]) { forced-color-adjust: none; border-color: ButtonText; background: ButtonText; color: ButtonFace; outline-color: CanvasText; }
+.yk-btn:is(:disabled, [aria-disabled="true"]) { border-color: GrayText; color: GrayText; }
+
+/* Bouton suivi, transfert, partage, annuler · les traits et les points pleins prennent la couleur
+   du texte à côté ; le plein d'un transfert et la cible visée se remplissent en Highlight */
+.yk-btn__step { background: ButtonText; }
+.yk-btn--primary:not(:disabled, [aria-disabled="true"]) .yk-btn__step { background: ButtonFace; }
+.yk-transfer[data-status] .yk-transfer__dot { background: CanvasText; }
+.yk-transfer__fill { forced-color-adjust: none; background: Highlight; color: HighlightText; }
+.yk-share__signal { forced-color-adjust: none; background: Highlight; }
+.yk-share__target[data-aimed] { forced-color-adjust: none; color: HighlightText; }
+.yk-undo[data-status=pending] .yk-undo__pending { border: var(--yk-border-width-hairline) solid CanvasText; }
+.yk-undo__back { border: var(--yk-border-width-hairline) solid ButtonText; }
+/* Jauge · l'acquis en CanvasText, le reste en gris */
+.yk-gauge__ring { forced-color-adjust: none; }
+.yk-gauge__arc, .yk-gauge--capped .yk-gauge__arc { stroke: CanvasText; }
+.yk-gauge__track, .yk-gauge__beyond { stroke: GrayText; }
+
+/* Passage à retenir · l'aplat cacherait le texte : il devient un soulignement */
+.yk-highlight { background: none; color: CanvasText; text-decoration: underline Highlight; }
+/* Avant / après, progression de lecture, fil des événements · la coupe, le trait et les points */
+.yk-compare__handle::before { background: CanvasText; }
+.yk-reading::before, .yk-reading::after { background: Highlight; }
+.yk-feed__dot, .yk-feed__state[data-live]::after { background: CanvasText; }
+.yk-feed__state[data-new] { forced-color-adjust: none; background: Highlight; color: HighlightText; }
+/* Schéma · choisi et déjà vu en Highlight, les traits et les barres en CanvasText ; ce qui n'est pas sur le chemin en gris */
+.yk-schema .yk-schema__route[aria-pressed=true], .yk-schema__node:is([data-seen], [aria-expanded=true]) .yk-schema__picto { forced-color-adjust: none; border-color: Highlight; background: Highlight; color: HighlightText; }
+.yk-schema__links > [data-dim], .yk-schema__node[data-dim] .yk-schema__picto svg { opacity: 1; color: GrayText; }
+.yk-schema__links > [data-link] > circle { fill: Canvas; }
+.yk-schema__links .yk-schema__sheath { stroke: Canvas; }
+.yk-schema__signal circle { fill: Highlight; stroke: Canvas; }
+.yk-schema .yk-schema__steps li[data-running]::before, .yk-schema .yk-schema__steps li[data-done]::before, .yk-schema .yk-schema__bar i { background: CanvasText; }
+/* Planète de sujets, profondeur d'analyse · le sujet choisi en Highlight, le curseur désactivé en gris, son dessin compris */
+.yk-sphere__item[aria-checked=true] { forced-color-adjust: none; border-color: Highlight; background: Highlight; color: HighlightText; outline-color: CanvasText; }
+.yk-effort--disabled :is(.yk-effort__label, .yk-effort__names > span, .yk-effort__duration, .yk-effort__bounds, .yk-effort__detail, .yk-effort__canvas) { color: GrayText; }
+/* Grille de sujets, appareil · les dessins en CanvasText, l'arrivée en Highlight */
+.yk-bento__network, .yk-bento__network rect { stroke: CanvasText; }
+.yk-bento__network rect { fill: Canvas; }
+.yk-bento__network text, .yk-bento__night--done { fill: CanvasText; }
+.yk-bento__night--todo { fill: GrayText; }
+.yk-bento__packet { stroke: Highlight; }
+.yk-bento__last { fill: Highlight; }
+.yk-bento__rack i { background: GrayText; }
+.yk-bento__rack i:nth-of-type(-n + 4), [data-active] > .yk-bento__rack i { background: CanvasText; }
+.yk-device__battery::before, .yk-device__status > i { background: CanvasText; }
+
+/* Champ · désactivé : filet et texte en gris (Input, Select, DateField, Textarea) */
+.yk-field--disabled .yk-field__box,
+.yk-field__box:has(> .yk-field__input:disabled) { border-color: GrayText; color: GrayText; }
+:is(.yk-field--disabled .yk-field__box, .yk-field__box:has(> .yk-field__input:disabled)) .yk-field__affix { color: GrayText; }
+.yk-fieldset:disabled .yk-fieldset__legend { color: GrayText; }
+
+/* Case à cocher · cochée, la coche suffit ; désactivée, boîte, coche et libellé en gris */
+.yk-check:has(.yk-check__input:disabled) { color: GrayText; }
+.yk-check__input:disabled + .yk-check__box,
+.yk-check__input:disabled:is(:checked, :indeterminate) + .yk-check__box { border-color: GrayText; color: GrayText; }
+
+/* Interrupteur · la piste pleine disparaissait : piste cerclée, pouce plein ;
+   allumé, piste en Highlight et pouce en HighlightText (survol compris) */
+.yk-switch__track { outline: var(--yk-border-width-hairline) solid CanvasText; outline-offset: calc(var(--yk-border-width-hairline) * -1); }
+.yk-switch__track::after { background: CanvasText; }
+.yk-switch__input:checked + .yk-switch__track,
+.yk-switch:hover .yk-switch__input:enabled:checked + .yk-switch__track,
+.yk-switch[data-state=hover] .yk-switch__input:checked + .yk-switch__track { outline-color: Highlight; background: Highlight; }
+.yk-switch__input:checked + .yk-switch__track::after { background: HighlightText; }
+.yk-switch:has(.yk-switch__input:disabled) { color: GrayText; }
+.yk-switch__input:disabled + .yk-switch__track,
+.yk-switch__input:disabled:checked + .yk-switch__track { outline-color: GrayText; background: Canvas; }
+.yk-switch__input:disabled + .yk-switch__track::after,
+.yk-switch__input:disabled:checked + .yk-switch__track::after { background: GrayText; }
+
+/* Étiquette · le filtre choisi se remplit en Highlight ; désactivée, en gris */
+.yk-tag--selected,
+.yk-tag[aria-pressed="true"],
+button.yk-tag[aria-pressed="true"]:hover { forced-color-adjust: none; border-color: Highlight; background: Highlight; color: HighlightText; outline-color: CanvasText; }
+:is(.yk-tag--selected, .yk-tag[aria-pressed="true"]) .yk-tag__remove { color: HighlightText; }
+.yk-tag:disabled,
+.yk-tag[aria-disabled="true"] { border-color: GrayText; color: GrayText; }
+
+/* Pagination · la page ouverte en Highlight */
+.yk-pagination__page[aria-current=page] { forced-color-adjust: none; border-color: Highlight; background: Highlight; color: HighlightText; outline-color: CanvasText; }
+
+/* Barre de navigation · la pastille de la page ouverte disparaissait : elle
+   passe en Highlight ; le lien « Contact » garde le soulignement des liens */
+.yk-nav__link[aria-current=page] { forced-color-adjust: none; background: Highlight; color: HighlightText; outline-color: CanvasText; }
+
+/* Graphique · textes et repères en CanvasText (l'encre et les gris disparaissaient
+   sur fond noir), légende et parts cerclées : leurs couleurs de série restent,
+   comme celles du tracé ; le cercle garde visible une part en gris foncé. */
+.yk-chart__svg text { fill: CanvasText; }
+.yk-chart__axis,
+.yk-chart__guide,
+.yk-chart__threshold,
+.yk-metric__threshold { stroke: CanvasText; }
+.yk-chart__key,
+.yk-chart__part { forced-color-adjust: none; outline: var(--yk-border-width-hairline) solid CanvasText; outline-offset: calc(var(--yk-border-width-hairline) * -1); }
+
+/* Progression · la part remplie en Highlight, dans sa piste cerclée */
+.yk-progress__bar::-webkit-progress-value { background: Highlight; }
+.yk-progress__bar::-moz-progress-bar { background: Highlight; }
+
+/* Frise · jalon passé : rond plein ; en cours : anneau et centre (la forme dit l'état) */
+.yk-timeline__step--done .yk-timeline__dot,
+.yk-timeline__step--current .yk-timeline__dot { background-color: CanvasText; }
+
+/* Combobox, Menu, CommandPalette · option désactivée en gris (l'option active
+   garde son contour, l'option retenue sa coche) */
+.yk-combobox__option[aria-disabled=true],
+.yk-combobox__option[aria-disabled=true] .yk-combobox__desc,
+.yk-menu__item[aria-disabled=true],
+.yk-menu__item[aria-disabled=true] :is(.yk-menu__icon, .yk-menu__kbd),
+.yk-command__option[aria-disabled=true],
+.yk-command__option[aria-disabled=true] :is(.yk-command__hint, .yk-command__icon) { color: GrayText; }
+
+/* Dépôt de fichier · glissé au-dessus, format présent : contour Highlight ; désactivé : gris */
+.yk-upload__mark[data-on] { border-color: Highlight; color: Highlight; }
+.yk-upload--dragover .yk-upload__zone,
+.yk-upload[data-state=dragover] .yk-upload__zone { border-color: Highlight; }
+.yk-field--disabled .yk-upload__zone,
+.yk-field--disabled :is(.yk-upload__icon, .yk-upload__hint) { border-color: GrayText; color: GrayText; }
+
+/* Curseur · piste cerclée, part remplie en Highlight (en encre en lecture
+   seule), désactivé en gris ; la poignée reste un anneau */
+.yk-slider__track { outline: var(--yk-border-width-hairline) solid CanvasText; }
+.yk-slider__fill,
+.yk-field--error .yk-slider__fill { background: Highlight; }
+.yk-field--readonly .yk-slider__fill { background: CanvasText; }
+.yk-field--disabled .yk-slider__track { outline-color: GrayText; }
+.yk-field--disabled .yk-slider__fill { background: GrayText; }
+.yk-field--disabled .yk-slider__output { color: GrayText; }
+.yk-slider__input:disabled::-webkit-slider-thumb { border-color: GrayText; }
+.yk-slider__input:disabled::-moz-range-thumb { border-color: GrayText; }
+
+/* Code à usage unique · le champ natif, transparent, reste transparent (sinon
+   ses chiffres s'impriment par-dessus les cases) ; trait de saisie et désactivé */
+.yk-otp__input { forced-color-adjust: none; }
+.yk-otp__input:focus ~ .yk-otp__cell--active:empty::after,
+.yk-otp[data-state=focus] .yk-otp__cell--active:empty::after { background: CanvasText; }
+.yk-field--disabled .yk-otp__cell { border-color: GrayText; color: GrayText; }
+
+/* Bouton radio · le point de 10 px, un fond, disparaissait (survol compris) ;
+   désactivé : cercle, point et libellé en gris */
+.yk-radio__circle::after,
+.yk-radio:hover .yk-radio__input:enabled:checked + .yk-radio__circle::after,
+.yk-radio[data-state=hover] .yk-radio__input:checked + .yk-radio__circle::after { background: CanvasText; }
+.yk-radio:has(.yk-radio__input:disabled) { color: GrayText; }
+.yk-radio__input:disabled + .yk-radio__circle { border-color: GrayText; }
+.yk-radio__input:disabled + .yk-radio__circle::after { background: GrayText; }
+
+/* Contrôle segmenté · le segment choisi en Highlight ; désactivé en gris, et
+   plein de gris s'il est choisi */
+.yk-segmented__input:checked + .yk-segmented__face { forced-color-adjust: none; border-color: Highlight; background: Highlight; color: HighlightText; outline-color: CanvasText; }
+.yk-segmented:disabled .yk-segmented__legend { color: GrayText; }
+.yk-segmented__input:disabled + .yk-segmented__face { border-color: GrayText; color: GrayText; }
+.yk-segmented__input:disabled:checked + .yk-segmented__face { border-color: GrayText; background: GrayText; color: Canvas; }
+
+/* Onglets · le trait transparent sous chaque onglet devenait visible : les
+   onglets gardent leurs couleurs d'auteur, écrites ici en couleurs système ;
+   l'onglet ouvert est souligné en Highlight */
+.yk-tabs__tab { forced-color-adjust: none; }
+.yk-tabs__tab,
+.yk-tabs__tab:hover,
+.yk-tabs__tab[data-state],
+.yk-tabs__tab:is([aria-selected=true], [aria-current=page]) { color: CanvasText; }
+.yk-tabs__tab:is([aria-selected=true], [aria-current=page]) { border-bottom-color: Highlight; }
+.yk-tabs__tab:focus-visible,
+.yk-tabs__tab[data-state=focus] { outline-color: CanvasText; }
+
+/* Chargement · les barres grises disparaissaient */
+.yk-skeleton__bar { background: GrayText; }
+
+/* Barre latérale, sommaire · la pastille de l'entrée ouverte disparaissait :
+   elle passe en Highlight ; entrée désactivée en gris */
+.yk-sidebar__link[aria-current=page],
+.yk-toc__link[aria-current], .yk-lecture__sommaire .yk-toc__link[aria-current] { forced-color-adjust: none; background: Highlight; color: HighlightText; outline-color: CanvasText; }
+.yk-sidebar__link[aria-current=page] .yk-sidebar__count { color: HighlightText; }
+.yk-sidebar__link[aria-disabled=true],
+.yk-sidebar__link[aria-disabled=true] .yk-sidebar__count { color: GrayText; }
+
+/* Barre de filtres (et niveau du journal) · le choix retenu en Highlight */
+.yk-filters__option:is([aria-pressed="true"], [aria-checked="true"]),
+.yk-filters__option:is([aria-pressed="true"], [aria-checked="true"]):hover,
+.yk-log .yk-filters__option:is([aria-pressed="true"], [aria-checked="true"])[data-tone] { forced-color-adjust: none; border-color: Highlight; background: Highlight; color: HighlightText; outline-color: CanvasText; }
+
+/* Tableau de données, journal · l'état vide ou de chargement n'a pas de second
+   cadre : son filet transparent ne doit pas apparaître */
+.yk-datatable > :is(.yk-empty, .yk-skeleton),
+.yk-log__body > .yk-empty { border-color: Canvas; }
+
+/* Différences · seules les lignes ajoutées ou retirées gardent un trait (le
+   signe + ou − les dit aussi) */
+.yk-diff__line > :first-child { border-left-color: Canvas; }
+.yk-diff__line:is(.yk-diff__line--add, .yk-diff__line--del) > :first-child { border-left-color: CanvasText; }
+
+/* Journal · trait gauche pour Erreur et Critique, en Highlight pour la ligne
+   pointée ; les autres lignes n'en ont pas */
+.yk-log__row { border-left-color: Canvas; }
+.yk-log__row:is(.yk-log__row--critical, .yk-log__row--error) { border-left-color: CanvasText; }
+.yk-log__row.yk-log__row--mark { border-left-color: Highlight; }
+
+/* État des services · la hauteur de chaque barre dit l'état ; les barres
+   pleines passent en CanvasText, le jour sans mesure en gris, la maintenance
+   reste creuse ; le jour parcouru est cerclé en Highlight */
+.yk-status__bar { background: CanvasText; }
+.yk-status__bar--maintenance { background: none; }
+.yk-status__bar--none { background: GrayText; }
+.yk-status__bar--active { outline-color: Highlight; }
+
+}
+/* @endblock */

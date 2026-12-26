@@ -1,0 +1,11 @@
+/* @block ymark */
+/* Le Y seul. Son cadre colle au dessin : 128 de large pour 180 de haut, 1,41 fois plus haut
+   que large. Jamais déformé : ni rotation, ni inclinaison, ni étirement, ni contour.
+   La couleur passe par `color`, le tracé est en `currentColor`. Encre sur papier, blanc sur
+   fond sombre ; en couleur seulement dans l'avatar : bleu d'action sur clair, pervenche sur sombre. */
+.yk-ymark{display:block;flex:none;fill:currentColor;color:var(--yk-text)}
+.yk-ymark--white{color:var(--yk-on-dark)}
+.yk-ymark--action{color:var(--yk-action)}
+.yk-ymark--mark-on-dark{color:var(--yk-mark-on-dark)}
+.yk-ymark--current{color:inherit}
+/* @endblock */

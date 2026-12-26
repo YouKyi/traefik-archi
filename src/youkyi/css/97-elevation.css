@@ -1,0 +1,47 @@
+/* @block elevation */
+/* Élévation (4.2.0) · une ombre douce par plan, en plus du filet, jamais à sa
+   place : le filet garde la limite, l'ombre dit la hauteur. Trois ombres, une
+   par plan, plus marquées en thème sombre. Rien d'autre ne porte d'ombre : ni
+   ligne, ni tableau, ni bloc de code, ni texte, ni papier. Une seule règle
+   par plan, ici, pour que la hauteur d'un composant se lise d'un coup d'œil. */
+
+/* Plan 1, la surface : un bloc autonome posé sur la page. */
+.yk-card,
+.yk-courrier,
+.yk-offer,
+.yk-offer-factors,
+.yk-article,
+.yk-stat,
+.yk-cta,
+.yk-contact {
+  box-shadow: var(--yk-shadow-surface);
+}
+
+/* Plan 2, le flottant : ce qui passe au-dessus de la page sans la bloquer. */
+.yk-menu__list:not(:where(.yk-nav__group--inline > *)),
+.yk-popover__panel,
+.yk-tooltip__bubble,
+.yk-chart__tip,
+.yk-combobox__popup,
+.yk-toast,
+.yk-page__skip,
+.yk-skip {
+  box-shadow: var(--yk-shadow-float);
+}
+
+/* Plan 3, la fenêtre : ce qui demande une réponse avant de rendre la page. */
+.yk-dialog,
+.yk-drawer,
+.yk-command {
+  box-shadow: var(--yk-shadow-modal);
+}
+
+/* Sur papier, aucune ombre : le plan imprimé est plat. */
+@media print {
+  :root {
+    --yk-shadow-surface: none;
+    --yk-shadow-float: none;
+    --yk-shadow-modal: none;
+  }
+}
+/* @endblock */

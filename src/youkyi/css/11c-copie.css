@@ -1,0 +1,50 @@
+/* @block copie */
+/* Copier · un seul geste pour tout le système : CopyButton, CopyField, CodeBlock, Terminal
+   et KeyValue partagent ce dessin. Les deux carrés se referment en coche et seule la fin du
+   mot change ; la largeur reste celle de « Copier ». Un échec s'écrit « Échec ». */
+.yk-copy__icon { display: block; flex: none; width: var(--yk-size-icon-sm); height: var(--yk-size-icon-sm); overflow: visible; }
+.yk-copy__icon > * { transition: translate var(--yk-duration-panel) var(--yk-ease-out), opacity var(--yk-duration-hover) var(--yk-ease-out), stroke-dashoffset var(--yk-duration-panel) var(--yk-ease-out); }
+.yk-copy__check { stroke-dasharray: 1 1.2; stroke-dashoffset: 1.1; opacity: 0; }
+[data-copy=done] > .yk-copy__icon {
+  & .yk-copy__back { translate: 4px 4px; opacity: 0; }
+  & .yk-copy__front { opacity: 0; }
+  & .yk-copy__check { stroke-dashoffset: 0; opacity: 1; }
+}
+/* le mot le plus long tient la place, sans se lire */
+.yk-copy__word { display: inline-grid; text-align: start; }
+.yk-copy__word > *, .yk-copy__word::after { grid-area: 1 / 1; }
+.yk-copy__word::after { content: attr(data-widest); visibility: hidden; }
+/* en ligne, pas en grille : « Copi » et « é » restent un seul mot dans le texte affiché */
+.yk-copy__end { position: relative; display: inline-block; clip-path: inset(-2px -2em); }
+.yk-copy__end > * { display: inline-block; }
+.yk-copy__end::before { content: attr(data-ghost); position: absolute; inset: 0 auto auto 0; opacity: 0; }
+.yk-copy__word[data-moved] .yk-copy__end > * { animation: yk-copy-entre var(--yk-duration-panel) var(--yk-ease-out); }
+.yk-copy__word[data-moved] .yk-copy__end::before { animation: yk-copy-sort var(--yk-duration-panel) var(--yk-ease-out); }
+@keyframes yk-copy-entre { from { translate: 0 80%; opacity: 0; } }
+@keyframes yk-copy-sort { from { opacity: 1; } to { translate: 0 -80%; } }
+
+/* Une valeur à emporter · le libellé au-dessus, la valeur et son bouton sur la même ligne.
+   La valeur s'éclaire quand elle part ; si le presse-papiers refuse, elle reste sélectionnée. */
+.yk-copyfield {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--yk-space-1) var(--yk-space-3);
+  align-items: center;
+  padding: var(--yk-space-2) var(--yk-space-2) var(--yk-space-2) var(--yk-space-4);
+  border: var(--yk-border-width-hairline) solid var(--yk-border-control);
+  border-radius: var(--yk-radius-lg);
+  background: var(--yk-surface);
+  color: var(--yk-text);
+}
+.yk-copyfield__label { grid-column: 1 / -1; font-size: var(--yk-text-small); line-height: var(--yk-leading-small); letter-spacing: var(--yk-tracking-small); color: var(--yk-text-muted); }
+.yk-copyfield__value { font-family: var(--yk-font-mono); font-size: var(--yk-text-code); line-height: var(--yk-leading-code); letter-spacing: var(--yk-tracking-code); overflow-wrap: anywhere; }
+.yk-copyfield__prompt { color: var(--yk-text-subtle); -webkit-user-select: none; user-select: none; }
+.yk-copyfield__text { border-radius: var(--yk-radius-2xs); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.yk-copyfield[data-copy=done] .yk-copyfield__text { animation: yk-copyfield-part calc(var(--yk-duration-fade) * 4) var(--yk-ease-out); }
+@keyframes yk-copyfield-part { 25%, 60% { background-color: var(--yk-action-tint); } }
+@media (prefers-reduced-motion: reduce) {
+  .yk-copy__icon > * { transition: opacity var(--yk-duration-fade); }
+  [data-copy=done] > .yk-copy__icon .yk-copy__back { translate: none; }
+  .yk-copy__check { stroke-dashoffset: 0; }
+}
+/* @endblock */

@@ -1,0 +1,20 @@
+/* @block tooltip */
+/* Infobulle : une précision posée à côté de son déclencheur, jamais une information
+   indispensable. Blanc, filet encre, rayon de 9 px, texte de 13 px. Elle part de son
+   déclencheur, de 97 % à 100 %, avec un fondu de 180 ms ; elle ne part jamais de zéro.
+   La position est en CSS seul : `placement` choisit le côté, sans détection des bords ; sous 640 px, les côtés droit et gauche passent dessous. */
+.yk-tooltip{position:relative;display:inline-flex;vertical-align:middle}
+.yk-tooltip__bubble{position:absolute;z-index:var(--yk-z-tooltip);width:max-content;max-width:min(260px, calc(100vw - 2 * var(--yk-space-4)));padding:var(--yk-space-2) var(--yk-space-3);border:var(--yk-border-width-hairline) solid var(--yk-border-strong);border-radius:var(--yk-radius-sm);background:var(--yk-surface);color:var(--yk-text);font-family:var(--yk-font-text);font-size:var(--yk-text-small);line-height:var(--yk-leading-small);letter-spacing:var(--yk-tracking-small);font-weight:var(--yk-weight-regular);text-align:start;text-transform:none;white-space:normal}
+/* pont invisible : le pointeur passe du déclencheur à la bulle sans la refermer */
+.yk-tooltip__bubble::before{content:"";position:absolute;inset:calc(-1 * var(--yk-space-2))}
+.yk-tooltip--top .yk-tooltip__bubble{bottom:calc(100% + var(--yk-space-2));left:50%;translate:-50% 0;transform-origin:bottom center}
+.yk-tooltip--bottom .yk-tooltip__bubble{top:calc(100% + var(--yk-space-2));left:50%;translate:-50% 0;transform-origin:top center}
+.yk-tooltip--bottom-end .yk-tooltip__bubble{top:calc(100% + var(--yk-space-2));right:0;transform-origin:top right}
+.yk-tooltip--right .yk-tooltip__bubble{left:calc(100% + var(--yk-space-2));top:50%;translate:0 -50%;transform-origin:left center}
+.yk-tooltip--left .yk-tooltip__bubble{right:calc(100% + var(--yk-space-2));top:50%;translate:0 -50%;transform-origin:right center}
+/* sous 640 px, une bulle à droite ou à gauche n'a plus la place : elle passe
+   sous le déclencheur, alignée sur son bord gauche, et reste dans l'écran à 320 px */
+@media (max-width:639px){
+.yk-tooltip--right .yk-tooltip__bubble,.yk-tooltip--left .yk-tooltip__bubble{top:calc(100% + var(--yk-space-2));right:auto;left:0;translate:none;transform-origin:top left}
+}
+/* @endblock */

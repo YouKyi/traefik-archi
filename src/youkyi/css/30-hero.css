@@ -1,0 +1,24 @@
+/* @block hero */
+/* Haut de page · du texte, puis des logos, sous la barre du site : un titre
+   de 46 px, une phrase, deux boutons, trois arguments, la rangée des
+   partenaires. Ni carte, ni fond propre : la page porte son fond, le cadre
+   de page porte les marges. Les arguments s'ouvrent sur un filet, leur
+   intitulé en étiquette. Les logos se tiennent 48 px sous les arguments.
+   Sous 640 px : une colonne, et les boutons prennent toute la largeur. */
+.yk-hero{padding:var(--yk-space-12) 0}
+.yk-hero__title{max-width:16em;margin:0;font-family:var(--yk-font-text);font-size:var(--yk-text-display);line-height:var(--yk-leading-display);letter-spacing:var(--yk-tracking-display);font-weight:var(--yk-weight-semibold);color:var(--yk-text);text-wrap:balance}
+.yk-hero__lead{max-width:38em;margin:var(--yk-space-4) 0 0;font-size:var(--yk-text-lead);line-height:var(--yk-leading-lead);letter-spacing:var(--yk-tracking-lead);color:var(--yk-text-muted);text-wrap:pretty}
+.yk-hero__actions{display:flex;flex-wrap:wrap;gap:var(--yk-space-3);margin-top:var(--yk-space-8)}
+.yk-hero__points{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--yk-space-8);margin:var(--yk-space-12) 0 0;padding:var(--yk-space-5) 0 0;border-top:var(--yk-border-width-hairline) solid var(--yk-border);list-style:none}
+.yk-hero__point-text{margin:var(--yk-space-1) 0 0;font-size:var(--yk-text-ui);line-height:var(--yk-leading-ui);letter-spacing:var(--yk-tracking-ui);color:var(--yk-text)}
+.yk-hero__reference{margin:var(--yk-space-4) 0 0;font-size:var(--yk-text-small);line-height:var(--yk-leading-small);letter-spacing:var(--yk-tracking-small);color:var(--yk-text-muted)}
+.yk-hero__partners{margin-top:var(--yk-space-12)}
+@media (max-width:639px){
+.yk-hero{padding:var(--yk-space-8) 0}
+.yk-hero__lead{margin-top:var(--yk-space-3)}
+.yk-hero__actions{flex-direction:column;margin-top:var(--yk-space-5)}
+.yk-hero__actions>.yk-btn{width:100%}
+.yk-hero__points{grid-template-columns:minmax(0,1fr);gap:var(--yk-space-4);margin-top:var(--yk-space-8);padding-top:var(--yk-space-4)}
+.yk-hero__partners{margin-top:var(--yk-space-8)}
+}
+/* @endblock */

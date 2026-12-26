@@ -1,0 +1,17 @@
+/* @block select */
+/* Liste déroulante · l'élément natif <select>, habillé du cadre du champ
+   (.yk-field). Le select occupe toute la boîte, chevron compris : un clic
+   n'importe où l'ouvre. La liste ouverte reste celle du système, qui sait
+   le clavier, le doigt et les lecteurs d'écran. */
+.yk-field__box.yk-select{padding:0}
+.yk-select__control{-webkit-appearance:none;appearance:none;padding:0 calc(var(--yk-space-3) + var(--yk-size-icon) + var(--yk-space-2)) 0 var(--yk-space-4);text-overflow:ellipsis;cursor:pointer}
+.yk-select__control option{color:var(--yk-text)}
+/* tant que rien n'est choisi, l'invite reste en gris */
+.yk-select__control:has(option[value=""]:checked){color:var(--yk-text-subtle)}
+.yk-select__chevron{position:absolute;top:50%;right:var(--yk-space-3);width:var(--yk-size-icon);height:var(--yk-size-icon);margin-top:calc(var(--yk-size-icon) / -2);color:var(--yk-text);pointer-events:none}
+.yk-field--sm .yk-select__control{padding-left:var(--yk-space-3)}
+.yk-field--xs .yk-select__control{padding:0 calc(var(--yk-space-2) + var(--yk-size-icon-sm) + var(--yk-space-1)) 0 var(--yk-space-3)}
+.yk-field--xs .yk-select__chevron{right:var(--yk-space-2);width:var(--yk-size-icon-sm);height:var(--yk-size-icon-sm);margin-top:calc(var(--yk-size-icon-sm) / -2)}
+.yk-select__control:disabled{cursor:not-allowed}
+.yk-field--disabled .yk-select__chevron,.yk-select:has(> .yk-select__control:disabled) .yk-select__chevron{color:var(--yk-disabled-text)}
+/* @endblock */

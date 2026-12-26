@@ -1,0 +1,52 @@
+/* @block meta */
+/* Paires clé · valeur d'un livrable (couverture, fiche d'un constat), comme
+   un tableau de papier : un filet encre ouvre et ferme la liste, des filets
+   clairs séparent les lignes. La clé est une étiquette mono ; la valeur est du
+   texte, ou une donnée en mono. Sous 640 px, la clé passe au-dessus de sa
+   valeur. */
+.yk-meta {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  margin: 0;
+  border-bottom: var(--yk-border-width-hairline) solid var(--yk-border-strong);
+}
+.yk-meta__key,
+.yk-meta__val {
+  margin: 0;
+  padding: var(--yk-space-3) 0;
+  border-top: var(--yk-border-width-hairline) solid var(--yk-border);
+}
+.yk-meta > :nth-child(-n + 2) { border-top-color: var(--yk-border-strong); }
+/* la clé, plus petite, descend d'une demi-différence d'interligne : sa ligne
+   se centre sur la première ligne de la valeur, et les filets restent alignés */
+.yk-meta__key {
+  padding-top: calc(var(--yk-space-3) + (var(--yk-text-ui) * var(--yk-leading-ui) - var(--yk-text-label) * var(--yk-leading-label)) / 2);
+  font-family: var(--yk-font-mono);
+  font-size: var(--yk-text-label);
+  line-height: var(--yk-leading-label);
+  letter-spacing: var(--yk-tracking-label);
+  text-transform: uppercase;
+  color: var(--yk-text-subtle);
+}
+.yk-meta__val {
+  padding-left: var(--yk-space-6);
+  font-size: var(--yk-text-ui);
+  line-height: var(--yk-leading-ui);
+  letter-spacing: var(--yk-tracking-ui);
+  color: var(--yk-text);
+  overflow-wrap: anywhere;
+}
+.yk-meta__val > :last-child { margin-bottom: 0; }
+.yk-meta__val--mono {
+  font-family: var(--yk-font-mono);
+  font-size: var(--yk-text-code);
+  line-height: var(--yk-leading-code);
+  letter-spacing: var(--yk-tracking-code);
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 639px) {
+  .yk-meta { grid-template-columns: minmax(0, 1fr); }
+  .yk-meta__key { padding-top: var(--yk-space-3); padding-bottom: var(--yk-space-1); }
+  .yk-meta__val { padding: 0 0 var(--yk-space-3); border-top: none; }
+}
+/* @endblock */

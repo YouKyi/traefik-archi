@@ -1,0 +1,26 @@
+/* @block nav-glass */
+/* Barre de navigation en verre · INDICATIF, à travailler au développement du
+   site. Reprise de la direction artistique 3.1 (le « chrome flottant ») sur
+   décision du client du 16 novembre 2026. C'est la seule exception à la règle
+   « aucun effet » du système : partout ailleurs, ni verre, ni flou, ni dégradé.
+   Variante de `.yk-nav` : la géométrie, les liens et le repli sous 640 px
+   restent ceux de la barre de base. Avec la transparence réduite, la barre
+   devient opaque et perd son flou. */
+.yk-nav--glass{position:sticky;top:var(--yk-space-3);z-index:var(--yk-z-sticky);padding:var(--yk-space-3) var(--yk-space-4) var(--yk-space-3) var(--yk-space-5);border:var(--yk-border-width-hairline) solid var(--yk-glass-border);border-radius:var(--yk-radius-2xl);background:var(--yk-glass);-webkit-backdrop-filter:blur(20px) saturate(1.5);backdrop-filter:blur(20px) saturate(1.5)}
+/* la barre reste en haut : une ancre suivie ou un élément qui prend le focus s'arrête dessous
+   (12 px d'écart, 12 px de marge, 44 px de contrôle, 12 px de marge, 16 px d'air) */
+html:has(.yk-nav--glass){scroll-padding-top:calc(var(--yk-space-3) * 3 + var(--yk-size-control-md) + var(--yk-space-4))}
+/* liseré haut : un trait de lumière de 1 px */
+.yk-nav--glass::before{content:"";position:absolute;inset:0 0 auto;height:1px;border-radius:inherit;background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent);pointer-events:none}
+@media (prefers-reduced-transparency:reduce){
+.yk-nav--glass{background:var(--yk-surface);border-color:var(--yk-border);-webkit-backdrop-filter:none;backdrop-filter:none}
+}
+/* menu replié ouvert : le dernier lien perd son filet, le bord de la barre ferme la liste */
+@media (max-width:639px){.yk-nav--glass .yk-nav__list>li:last-child>.yk-nav__link{border-bottom:0}}
+.yk-nav--glass:is(.yk-nav--compact,[data-yk-folded]) .yk-nav__list>li:last-child>.yk-nav__link{border-bottom:0}
+/* papier : la barre revient dans le flux, sans fond, sans flou, sans filet ni liseré */
+@media print{
+.yk-nav--glass{position:static;padding:0;border:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.yk-nav--glass::before{display:none}
+}
+/* @endblock */

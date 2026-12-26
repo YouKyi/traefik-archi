@@ -1,0 +1,164 @@
+/* @block schema */
+/* Schéma technique · des boîtes, des liens à angle droit dont les coins s'arrondissent, et des
+   trajets à suivre. Encre et filets : trait plein pour un service, tirets pour l'administration,
+   rouge avec le mot pour un risque, deux filets pour un lien chiffré. La même grille se range en
+   ligne, en étages ou en colonne d'après la largeur du conteneur, jamais d'après l'écran. */
+.yk-schema { container-type: inline-size; min-width: 0; color: var(--yk-text); }
+.yk-schema__controls { display: flex; flex-wrap: wrap; gap: var(--yk-space-3) var(--yk-space-6); align-items: end; justify-content: space-between; margin-bottom: var(--yk-space-8); }
+.yk-schema__controls .yk-field { flex: 0 1 calc(var(--yk-size-panel-lg) / 2); }
+.yk-schema__routes { display: flex; flex-wrap: wrap; gap: var(--yk-space-2); align-items: center; }
+.yk-schema .yk-schema__route[aria-pressed=true] { border-color: var(--yk-border-strong); background: var(--yk-selected); color: var(--yk-on-selected); }
+.yk-schema[data-mode=column] .yk-schema__route { padding-inline: var(--yk-space-3); }
+
+/* Trois rangements pour la même grille. L'écart entre deux boîtes laisse la place du mot et de la pointe. */
+.yk-schema__canvas { --yk-schema-tracks: 1; --yk-schema-lanes: 0; position: relative; z-index: 1; display: grid; grid-template-columns: repeat(var(--yk-schema-tracks), minmax(0, 1fr)); isolation: isolate; }
+.yk-schema[data-mode=row] .yk-schema__canvas { gap: var(--yk-space-6) clamp(var(--yk-size-panel-sm) / 2, 16cqw, var(--yk-size-panel-lg) * .35); }
+.yk-schema[data-mode=row] .yk-schema__canvas[data-beside] { row-gap: calc(var(--yk-space-16) + var(--yk-space-1)); }
+.yk-schema[data-mode=row] .yk-schema__canvas[data-zoned] { padding: var(--yk-space-10) var(--yk-space-5) var(--yk-space-5) 0; }
+.yk-schema[data-mode=stack] .yk-schema__canvas { gap: calc(var(--yk-space-16) + var(--yk-space-5)) var(--yk-space-4); }
+.yk-schema[data-mode=stack] .yk-schema__canvas[data-beside] { column-gap: calc(var(--yk-space-16) + var(--yk-space-8) + var(--yk-space-1)); }
+.yk-schema[data-mode=stack] .yk-schema__canvas[data-zoned] { padding: 0 var(--yk-space-5) var(--yk-space-5); }
+.yk-schema[data-mode=column] .yk-schema__canvas { padding-inline-start: calc(var(--yk-schema-lanes) * var(--yk-space-5) / 2); }
+.yk-schema[data-mode=column] .yk-schema__canvas[data-zoned] { padding: 0 var(--yk-space-3) var(--yk-space-4) calc(var(--yk-schema-lanes) * var(--yk-space-5) / 2 + var(--yk-space-2)); }
+
+.yk-schema__zone { position: absolute; z-index: -1; padding: var(--yk-space-3) var(--yk-space-4); border: var(--yk-border-width-hairline) solid var(--yk-border-control); border-radius: var(--yk-radius-xl); background: var(--yk-surface); color: var(--yk-text-muted); font-size: var(--yk-text-caption); line-height: var(--yk-leading-caption); letter-spacing: var(--yk-tracking-caption); font-weight: var(--yk-weight-medium); }
+.yk-schema[data-mode=column] .yk-schema__zone { text-align: end; }
+
+/* Une boîte : un pictogramme, un nom, son identifiant. Sans texte à lire, elle ne se touche pas. */
+.yk-schema__node { --yk-schema-column: 1; --yk-schema-row: 1; --yk-schema-span: 1; position: relative; z-index: 1; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--yk-space-3); align-items: center; box-sizing: border-box; width: 100%; min-height: var(--yk-size-control-md); margin: 0; padding: var(--yk-space-3); border: var(--yk-border-width-hairline) solid var(--yk-border-strong); border-radius: var(--yk-radius-lg); background: var(--yk-bg); color: var(--yk-text); font: inherit; text-align: start; transition: border-color var(--yk-duration-hover) var(--yk-ease-out); }
+.yk-schema__node:is(button) { cursor: pointer; }
+.yk-schema[data-mode=row] .yk-schema__node { grid-column: var(--yk-schema-column); grid-row: var(--yk-schema-row) / span var(--yk-schema-span); }
+.yk-schema[data-mode=stack] .yk-schema__node { grid-column: var(--yk-schema-row) / span var(--yk-schema-span); grid-row: var(--yk-schema-column); }
+.yk-schema[data-mode=row] .yk-schema__node[data-tall] { align-self: center; }
+.yk-schema[data-mode=stack] .yk-schema__node[data-tall] { justify-self: center; max-width: var(--yk-size-panel-md); }
+.yk-schema[data-mode=stack] .yk-schema__node[data-entry] { margin-top: var(--yk-space-10); }
+.yk-schema__node::before, .yk-schema__node::after { content: ""; position: absolute; inset: calc(var(--yk-border-width-hairline) * -1); border: var(--yk-border-width-underline) solid var(--yk-text); border-radius: inherit; opacity: 0; pointer-events: none; }
+/* La boîte où se trouve le signal garde un filet double, le temps qu'il reparte. */
+.yk-schema__node::before { transition: opacity var(--yk-duration-fade) var(--yk-ease-out); }
+.yk-schema__node[data-here]::before { opacity: 1; }
+.yk-schema__node[data-here]::after { animation: yk-schema-wave calc(var(--yk-duration-fade) * 3) var(--yk-ease-out); }
+@keyframes yk-schema-wave { from { opacity: .9; } to { opacity: 0; transform: scale(1.06, 1.22); } }
+.yk-schema__node:focus-visible { outline: var(--yk-border-width-underline) solid var(--yk-focus); outline-offset: 2px; }
+.yk-schema__picto { display: grid; place-items: center; box-sizing: border-box; width: var(--yk-space-10); height: var(--yk-space-10); border: var(--yk-border-width-hairline) solid var(--yk-border); border-radius: var(--yk-radius-sm); background: var(--yk-surface); transition: background-color var(--yk-duration-panel) var(--yk-ease-out), color var(--yk-duration-panel) var(--yk-ease-out), border-color var(--yk-duration-panel) var(--yk-ease-out), transform var(--yk-duration-press) var(--yk-ease-out); }
+.yk-schema__picto svg { display: block; width: var(--yk-space-6); height: var(--yk-space-6); }
+.yk-schema__node:is([data-seen], [aria-expanded=true]) .yk-schema__picto { border-color: var(--yk-selected); background: var(--yk-selected); color: var(--yk-on-selected); }
+.yk-schema__node:active .yk-schema__picto { transform: scale(var(--yk-press-scale)); }
+.yk-schema__name { min-width: 0; }
+.yk-schema__name:only-child { grid-column: 1 / -1; }
+.yk-schema__name b { display: block; font-family: var(--yk-font-text); font-size: var(--yk-text-ui); line-height: var(--yk-leading-ui); letter-spacing: var(--yk-tracking-ui); font-weight: var(--yk-weight-semibold); text-wrap: balance; }
+.yk-schema__name small { display: block; font-family: var(--yk-font-mono); font-size: var(--yk-text-caption); line-height: var(--yk-leading-caption); letter-spacing: var(--yk-tracking-caption); font-weight: var(--yk-weight-regular); color: var(--yk-text-muted); overflow-wrap: anywhere; }
+/* Éteinte, une boîte reste lisible : le filet et le pictogramme pâlissent, le texte garde son contraste. */
+.yk-schema__node[data-dim] { border-color: var(--yk-border); color: var(--yk-text-muted); }
+.yk-schema__node[data-dim] .yk-schema__picto svg { opacity: .45; }
+/* La marque se pose à cheval sur le bord : la boîte ne change jamais de taille. */
+.yk-schema__mark { position: absolute; top: 0; inset-inline-end: var(--yk-space-3); display: inline-flex; align-items: center; gap: var(--yk-space-1); padding: 0 var(--yk-space-2); border: var(--yk-border-width-hairline) solid currentColor; border-radius: var(--yk-radius-full); background: var(--yk-bg); color: var(--yk-verified); font-size: var(--yk-text-caption); line-height: var(--yk-leading-caption); letter-spacing: var(--yk-tracking-caption); font-weight: var(--yk-weight-medium); white-space: nowrap; transform: translateY(-50%); }
+.yk-schema__mark[data-tone=risk] { color: var(--yk-risk); }
+.yk-schema__mark[data-tone=neutral] { color: var(--yk-text-muted); }
+.yk-schema :is(.yk-schema__mark, .yk-schema__word) svg { flex: none; width: 1.1em; height: 1.1em; stroke-width: 2.5; }
+
+/* Les liens. Un lien chiffré devient une gaine : deux filets, et le signal passe entre les deux. */
+.yk-schema__links { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.yk-schema__links > g { transition: opacity var(--yk-duration-fade) var(--yk-ease-out); }
+.yk-schema__links path { fill: none; stroke: currentColor; stroke-width: var(--yk-border-width-strong); stroke-linejoin: round; stroke-linecap: round; }
+.yk-schema__links .yk-schema__tip { fill: currentColor; stroke-width: var(--yk-border-width-hairline); }
+.yk-schema__links > [data-link] > circle { fill: var(--yk-bg); stroke: currentColor; stroke-width: var(--yk-border-width-strong); }
+.yk-schema__links > [data-type=admin] > path:first-child { stroke-dasharray: 5 5; }
+.yk-schema__links > :is([data-type=risk], [data-tone=risk], [data-risk]) { color: var(--yk-risk); }
+.yk-schema__links > [data-dim] { opacity: .28; }
+.yk-schema__links > [data-followed] > path:first-child, .yk-schema__links .yk-schema__trail { stroke-width: 2.5px; }
+.yk-schema__links > [data-encrypted] > path:first-child { stroke-width: 7px; stroke-dasharray: none; }
+.yk-schema__links .yk-schema__sheath { stroke: var(--yk-bg); stroke-width: 4px; }
+.yk-schema__trail[data-type=admin] { stroke-dasharray: 7 6; }
+.yk-schema__signal circle { fill: currentColor; stroke: var(--yk-surface); stroke-width: var(--yk-border-width-hairline); }
+
+/* Le mot d'un lien, posé sur le trait. Éteint, il garde un fond plein : le trait ne barre jamais le mot. */
+.yk-schema__word { position: absolute; z-index: 1; display: inline-flex; align-items: center; justify-content: center; gap: var(--yk-space-1); box-sizing: border-box; width: max-content; min-height: var(--yk-size-badge); padding: var(--yk-space-1) var(--yk-space-2); border: var(--yk-border-width-hairline) solid var(--yk-border-control); border-radius: var(--yk-radius-md); background: var(--yk-bg); color: var(--yk-text); font-family: var(--yk-font-mono); font-size: var(--yk-text-caption); line-height: var(--yk-leading-caption); letter-spacing: var(--yk-tracking-caption); font-weight: var(--yk-weight-regular); text-align: center; transform: translate(-50%, -50%); transition: border-color var(--yk-duration-hover) var(--yk-ease-out), color var(--yk-duration-hover) var(--yk-ease-out); }
+.yk-schema__word[data-type=admin] { border-style: dashed; }
+.yk-schema__word[data-tone=risk] { border-color: currentColor; color: var(--yk-risk); }
+.yk-schema__word[data-dim] { border-color: var(--yk-border); color: var(--yk-text-muted); }
+.yk-schema__word[data-unplaced] { opacity: 0; }
+.yk-schema__between { display: flex; flex-direction: column; gap: var(--yk-space-2); align-items: flex-start; padding-block: var(--yk-space-3); }
+.yk-schema__between[data-straight] { padding-inline-start: var(--yk-space-12); }
+.yk-schema__between[data-entry] { padding-bottom: calc(var(--yk-space-10) + var(--yk-space-3)); }
+.yk-schema__between .yk-schema__word { position: relative; max-width: 100%; transform: none; }
+
+/* La fiche d'une boîte touchée, posée dessous. Surface, ombre et verre viennent de `.yk-popover__panel`,
+   fermé d'office : ici, la fiche n'existe que quand elle est ouverte. */
+.yk-schema .yk-schema__note { opacity: 1; visibility: visible; pointer-events: auto; transform: none; transition: none; z-index: 3; width: min(calc(var(--yk-size-panel-md) - var(--yk-space-10)), 100%); max-width: none; padding: var(--yk-space-4); font-size: var(--yk-text-small); line-height: var(--yk-leading-small); letter-spacing: var(--yk-tracking-small); }
+.yk-schema__note p { margin: 0; }
+.yk-schema__note p + p { margin-top: var(--yk-space-3); padding-top: var(--yk-space-3); border-top: var(--yk-border-width-hairline) solid var(--yk-border); }
+.yk-schema__note b { display: block; font-weight: var(--yk-weight-semibold); }
+
+/* Le lecteur. Toutes les phrases du trajet occupent la même case : la plus longue fixe la
+   hauteur, une fois pour toutes, et la place des deux boutons reste réservée. */
+.yk-schema__result { display: grid; grid-template-columns: minmax(calc(var(--yk-space-10) * 4), auto) minmax(0, 1fr) auto; gap: var(--yk-space-3) var(--yk-space-4); align-items: center; margin-top: var(--yk-space-6); padding: var(--yk-space-3) var(--yk-space-4); border: var(--yk-border-width-hairline) solid var(--yk-border-strong); border-radius: var(--yk-radius-lg); background: var(--yk-bg); }
+.yk-schema__result .yk-badge { justify-self: start; }
+.yk-schema__phrases { display: grid; align-items: center; min-width: 0; }
+.yk-schema__phrases p { grid-area: 1 / 1; display: flex; flex-wrap: wrap; gap: var(--yk-space-1) var(--yk-space-4); align-items: baseline; min-width: 0; margin: 0; font-size: var(--yk-text-small); line-height: var(--yk-leading-small); letter-spacing: var(--yk-tracking-small); color: var(--yk-text-muted); visibility: hidden; }
+.yk-schema__phrases p[data-shown] { visibility: visible; }
+.yk-schema__phrases code { min-width: 0; padding: 0; border: 0; background: none; font-family: var(--yk-font-mono); font-size: var(--yk-text-lead); line-height: var(--yk-leading-lead); letter-spacing: var(--yk-tracking-lead); font-weight: var(--yk-weight-medium); color: var(--yk-text); overflow-wrap: anywhere; }
+.yk-schema__player { display: flex; gap: var(--yk-space-2); justify-content: flex-end; min-width: calc(var(--yk-space-16) * 4); }
+
+.yk-schema__invite, .yk-schema__steps { min-height: calc(var(--yk-space-16) + var(--yk-space-3)); margin: var(--yk-space-6) 0 0; font-size: var(--yk-text-small); line-height: var(--yk-leading-small); letter-spacing: var(--yk-tracking-small); color: var(--yk-text-muted); }
+.yk-schema__steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--yk-size-panel-sm)), 1fr)); gap: var(--yk-space-4) var(--yk-space-5); padding: 0; list-style: none; }
+.yk-schema__steps li { --yk-schema-part: 0; position: relative; padding-top: var(--yk-space-3); border-top: var(--yk-border-width-underline) solid var(--yk-border); }
+.yk-schema__steps b, .yk-schema__step { font-family: var(--yk-font-mono); font-size: var(--yk-text-code); line-height: var(--yk-leading-code); letter-spacing: var(--yk-tracking-code); font-weight: var(--yk-weight-medium); color: var(--yk-text); }
+.yk-schema__steps b, .yk-schema__said { display: block; padding-inline-start: var(--yk-space-6); }
+/* Une étape se touche sur toute sa surface. */
+.yk-schema__step { display: flex; gap: var(--yk-space-2); align-items: center; margin: 0; padding: 0; border: 0; background: none; text-align: start; cursor: pointer; }
+.yk-schema__step::after { content: ""; position: absolute; inset: 0; border-radius: var(--yk-radius-sm); }
+.yk-schema__step svg { flex: none; width: var(--yk-size-icon-sm); height: var(--yk-size-icon-sm); color: var(--yk-text-muted); transition: color var(--yk-duration-hover) var(--yk-ease-out), transform var(--yk-duration-press) var(--yk-ease-out); }
+.yk-schema__step:active svg { transform: scale(var(--yk-press-scale)); }
+.yk-schema__steps li[aria-current] .yk-schema__step svg { fill: currentColor; color: var(--yk-text); }
+.yk-schema__step:focus-visible { outline: none; }
+.yk-schema__step:focus-visible::after { outline: var(--yk-border-width-underline) solid var(--yk-focus); outline-offset: 2px; }
+.yk-schema:not([data-timed]) .yk-schema__steps li::before { content: ""; position: absolute; inset: calc(var(--yk-border-width-underline) * -1) 0 auto; height: var(--yk-border-width-underline); background: var(--yk-text); transform: scaleX(0); transform-origin: 0 50%; }
+.yk-schema:not([data-timed]) .yk-schema__steps li[data-running]::before { transform: scaleX(var(--yk-schema-part)); }
+.yk-schema:not([data-timed]) .yk-schema__steps li[data-done]::before { transform: none; }
+.yk-schema:not([data-timed]) .yk-schema__steps li[data-risk]::before { background: var(--yk-risk); }
+
+/* Avec des durées, les étapes deviennent une cascade : chaque barre part où la précédente s'arrête. */
+.yk-schema[data-timed] .yk-schema__steps { display: block; }
+.yk-schema[data-timed] .yk-schema__steps li { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 5fr) minmax(0, 4fr) var(--yk-space-16); gap: var(--yk-space-4); align-items: center; box-sizing: border-box; min-height: var(--yk-space-12); padding: var(--yk-space-2) 0; border-top: var(--yk-border-width-hairline) solid var(--yk-border); }
+.yk-schema[data-timed] .yk-schema__said { grid-column: 3; grid-row: 1; padding: 0; }
+.yk-schema[data-timed] .yk-schema__steps li:not([data-known]) .yk-schema__said { visibility: hidden; }
+.yk-schema__bar { position: relative; height: var(--yk-space-2); }
+.yk-schema__bar i { --yk-schema-start: 0; --yk-schema-share: 0; position: absolute; inset-block: 0; inset-inline-start: min(var(--yk-schema-start) * 100%, 100% - var(--yk-space-1)); width: max(var(--yk-space-1), var(--yk-schema-share) * 100%); border-radius: var(--yk-radius-xs); background: var(--yk-text); transform: scaleX(0); transform-origin: 0 50%; }
+.yk-schema__steps li[data-running] i { transform: scaleX(var(--yk-schema-part)); }
+.yk-schema__steps li[data-done] i { transform: none; }
+.yk-schema__steps li[data-risk] i { background: var(--yk-risk); }
+.yk-schema__time { grid-column: 4; font-family: var(--yk-font-mono); font-size: var(--yk-text-code); line-height: var(--yk-leading-code); letter-spacing: var(--yk-tracking-code); color: var(--yk-text); text-align: end; white-space: nowrap; }
+.yk-schema__steps li[data-skipped] :is(b, .yk-schema__time) { color: var(--yk-text-muted); }
+
+/* Le temps d'une impression : une largeur qui tient dans une page A4, et les corps du papier, ceux de la couche print. */
+.yk-schema[data-paper] { --yk-text-ui: 10pt; --yk-text-caption: 8pt; width: calc(var(--yk-size-panel-xl) - var(--yk-space-10)); }
+
+@container (max-width: 760px) {
+  .yk-schema__result { grid-template-columns: minmax(0, 1fr) auto; }
+  .yk-schema__phrases { grid-area: 2 / 1 / auto / -1; }
+}
+@container (max-width: 640px) {
+  /* Avant la première mesure (page rendue par le serveur), une colonne se lit déjà. */
+  .yk-schema__canvas:not([data-ready]) { display: flex; flex-direction: column; }
+  .yk-schema__controls .yk-field { flex-basis: 100%; }
+  .yk-schema[data-timed] .yk-schema__steps li { grid-template-columns: minmax(0, 1fr) auto; gap: var(--yk-space-2) var(--yk-space-3); padding: var(--yk-space-3) 0; }
+  .yk-schema[data-timed] .yk-schema__time { grid-area: 1 / 2; }
+  .yk-schema[data-timed] :is(.yk-schema__said, .yk-schema__bar) { grid-column: 1 / -1; grid-row: auto; margin-inline-start: var(--yk-space-6); }
+}
+@container (max-width: 480px) {
+  .yk-schema__phrases p { flex-direction: column; }
+  .yk-schema__result .yk-badge, .yk-schema__player { grid-column: 1 / -1; }
+  .yk-schema__player { min-width: 0; }
+  .yk-schema__player .yk-btn { flex: 1 1 auto; }
+}
+@media (hover: hover) and (pointer: fine) {
+  .yk-schema__node:is(button):hover .yk-schema__picto { border-color: var(--yk-border-strong); }
+  .yk-schema__step:hover { text-decoration: underline; text-underline-offset: var(--yk-space-1); }
+  .yk-schema__step:hover svg { color: var(--yk-text); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .yk-schema__mark, .yk-schema__phrases p[data-shown], .yk-schema__word > span:last-child { animation: yk-schema-appear var(--yk-duration-panel) var(--yk-ease-out); }
+  .yk-schema__node:not(:focus-visible) + .yk-schema__note { animation: yk-schema-appear var(--yk-duration-popover) var(--yk-ease-out); }
+}
+@keyframes yk-schema-appear { from { opacity: 0; } }
+/* @endblock */

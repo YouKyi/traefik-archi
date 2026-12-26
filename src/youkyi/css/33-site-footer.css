@@ -1,0 +1,23 @@
+/* @block site-footer */
+/* Pied de site · clair, sur le fond de la page, ouvert par un filet. Le nom,
+   une ligne qui décrit le métier (pas de slogan), des colonnes de liens, puis
+   la mention légale en IBM Plex Mono. Au survol, la couleur change, rien ne
+   bouge. Au doigt, chaque lien mesure 44 px de haut. */
+.yk-site-footer{border-top:var(--yk-border-width-hairline) solid var(--yk-border)}
+/* Posé en `.yk-container`, le pied a des marges : le filet s'arrête avec le texte. */
+.yk-site-footer.yk-container{border-top:0}
+.yk-site-footer.yk-container::before{content:"";display:block;border-top:var(--yk-border-width-hairline) solid var(--yk-border)}
+.yk-site-footer__top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--yk-space-10) var(--yk-space-12);padding:var(--yk-space-12) 0 var(--yk-space-8)}
+.yk-site-footer__brand{max-width:22em}
+.yk-site-footer__baseline{margin:var(--yk-space-4) 0 0;font-size:var(--yk-text-ui);line-height:var(--yk-leading-ui);letter-spacing:var(--yk-tracking-ui);color:var(--yk-text-muted)}
+.yk-site-footer__cols{display:flex;flex-wrap:wrap;gap:var(--yk-space-8) var(--yk-space-12)}
+.yk-site-footer__col-title{margin-bottom:var(--yk-space-3)}
+.yk-site-footer__links{display:flex;flex-direction:column;align-items:flex-start;gap:var(--yk-space-2);margin:0;padding:0;list-style:none}
+.yk-site-footer__link{font-size:var(--yk-text-ui);line-height:var(--yk-leading-ui);letter-spacing:var(--yk-tracking-ui);color:var(--yk-text-muted);text-decoration:none;transition:color var(--yk-duration-hover) var(--yk-ease-out)}
+@media (hover:hover) and (pointer:fine){.yk-site-footer__link:hover{color:var(--yk-action)}}
+.yk-site-footer__link[data-state=hover]{color:var(--yk-action)}
+.yk-site-footer__link:focus-visible,.yk-site-footer__link[data-state=focus]{outline:var(--yk-border-width-underline) solid var(--yk-focus);outline-offset:2px}
+@media (pointer:coarse){.yk-site-footer__links{gap:0}.yk-site-footer__link{display:inline-flex;align-items:center;min-height:var(--yk-size-target-min)}}
+.yk-site-footer .yk-site-footer__appearance{margin-top:var(--yk-space-5)}
+.yk-site-footer__legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--yk-space-2) var(--yk-space-4);padding:var(--yk-space-4) 0 var(--yk-space-10);border-top:var(--yk-border-width-hairline) solid var(--yk-border);font-family:var(--yk-font-mono);font-size:var(--yk-text-code);line-height:var(--yk-leading-code);letter-spacing:var(--yk-tracking-code);color:var(--yk-text-subtle)}
+/* @endblock */

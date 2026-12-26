@@ -1,0 +1,59 @@
+/* @block field */
+/* Champ · fond blanc, contour de contrôle toujours visible, libellé au-dessus,
+   aide ou message dessous. Un canal, un sens : le bleu dit le focus, le rouge
+   l'erreur, le vert la réussite, et chaque état s'écrit aussi en mots sous le
+   champ. Le cadre (.yk-field, __box, __msg) sert aussi à Select et Textarea. */
+.yk-field{display:flex;flex-direction:column;min-width:0}
+.yk-field__label{margin-bottom:var(--yk-space-2);font-family:var(--yk-font-text);font-size:var(--yk-text-small);line-height:var(--yk-leading-small);letter-spacing:var(--yk-tracking-small);font-weight:var(--yk-weight-medium);color:var(--yk-text)}
+.yk-field__optional{font-weight:var(--yk-weight-regular);color:var(--yk-text-muted)}
+.yk-field__box{position:relative;display:flex;align-items:center;gap:var(--yk-space-2);height:var(--yk-size-control-md);padding:0 var(--yk-space-4);border:var(--yk-border-width-hairline) solid var(--yk-border-control);border-radius:var(--yk-radius-lg);background:var(--yk-surface);color:var(--yk-text);transition:border-color var(--yk-duration-hover) var(--yk-ease-out)}
+.yk-field__input{flex:1;min-width:0;height:100%;margin:0;padding:0;border:0;border-radius:0;background:transparent;color:inherit;font-family:var(--yk-font-text);font-size:var(--yk-text-ui);line-height:var(--yk-leading-ui);letter-spacing:var(--yk-tracking-ui);font-weight:var(--yk-weight-regular)}
+.yk-field__input:focus{outline:none}
+.yk-field__affix{display:inline-flex;flex:none;color:var(--yk-text-subtle)}
+.yk-field__affix svg{display:block;width:var(--yk-size-icon-sm);height:var(--yk-size-icon-sm)}
+/* message : aide en gris, ou état en mots. Toujours présent (zone annoncée par
+   les lecteurs d'écran), il ne prend de place que s'il a un contenu. */
+.yk-field__msg{margin-top:var(--yk-space-2);font-family:var(--yk-font-text);font-size:var(--yk-text-caption);line-height:var(--yk-leading-caption);letter-spacing:var(--yk-tracking-caption);color:var(--yk-text-muted)}
+.yk-field__msg:empty{margin-top:0}
+/* tailles : 36 et 28 px */
+.yk-field--sm .yk-field__box{height:var(--yk-size-control-sm);padding:0 var(--yk-space-3);border-radius:var(--yk-radius-md)}
+.yk-field--xs .yk-field__box{height:var(--yk-size-control-xs);padding:0 var(--yk-space-3);border-radius:var(--yk-radius-sm)}
+.yk-field--xs .yk-field__input{font-size:var(--yk-text-small);line-height:var(--yk-leading-small);letter-spacing:var(--yk-tracking-small)}
+/* survol (pointeur fin) : le contour passe en encre */
+@media (hover:hover) and (pointer:fine){
+.yk-field__box:hover{border-color:var(--yk-border-strong)}
+}
+.yk-field[data-state=hover] .yk-field__box{border-color:var(--yk-border-strong)}
+/* erreur et réussite : contour de 1,5 px, message en couleur et en gras */
+.yk-field--error .yk-field__box{border-color:var(--yk-risk)}
+.yk-field--success .yk-field__box{border-color:var(--yk-verified)}
+.yk-field--error .yk-field__msg{font-weight:var(--yk-weight-medium);color:var(--yk-risk)}
+.yk-field--success .yk-field__msg{font-weight:var(--yk-weight-medium);color:var(--yk-verified)}
+/* lecture seule : fond papier, filet clair ; le texte reste en encre, se
+   sélectionne, et le champ montre encore son focus */
+.yk-field--readonly .yk-field__box{border-width:var(--yk-border-width-hairline);border-color:var(--yk-border);background:var(--yk-bg)}
+/* focus : contour bleu de 1,5 px et anneau de 3 px. Il l'emporte sur l'erreur,
+   dont le message reste écrit en rouge sous le champ. */
+.yk-field__box:focus-within,.yk-field[data-state=focus] .yk-field__box{border-color:var(--yk-action);outline:3px solid var(--yk-focus-field);outline-offset:0}
+/* désactivé : fond papier, filet clair, texte gris */
+.yk-field--disabled .yk-field__box,.yk-field__box:has(> .yk-field__input:disabled){border-width:var(--yk-border-width-hairline);border-color:var(--yk-border);background:var(--yk-bg);color:var(--yk-disabled-text);cursor:not-allowed}
+.yk-field__input:disabled{opacity:1;-webkit-text-fill-color:currentColor;cursor:not-allowed}
+/* Le trait renforcé recouvre le cadre. Le texte et les icônes gardent leur place. */
+@media screen{
+.yk-field__box:focus-within,.yk-otp__box:focus-within .yk-otp__cell{transition:none}
+.yk-field__box:focus-within::after,
+.yk-field:is([data-state=focus],.yk-field--error,.yk-field--success) .yk-field__box::after,
+.yk-combobox[data-state=open] .yk-combobox__box::after,
+.yk-otp__input:focus~.yk-otp__cell--active::before,
+.yk-otp[data-state=focus] .yk-otp__cell--active::before,
+.yk-otp:is(.yk-field--error,.yk-field--success) .yk-otp__cell::before{
+  content:"";position:absolute;inset:calc(-1 * var(--yk-border-width-hairline));
+  border:var(--yk-border-width-strong) solid;border-color:inherit;border-radius:inherit;pointer-events:none
+}
+}
+/* au doigt, le texte passe à 16 px : le téléphone ne zoome plus à la saisie */
+@media (pointer:coarse){
+.yk-field__input{min-height:var(--yk-size-target-min)}
+.yk-field .yk-field__input{font-size:var(--yk-text-body);line-height:var(--yk-leading-body);letter-spacing:var(--yk-tracking-body)}
+}
+/* @endblock */

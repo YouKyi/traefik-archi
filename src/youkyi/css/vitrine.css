@@ -1,0 +1,117 @@
+@media screen and (forced-colors: none) {
+:root .yk-glass[data-vitrine="accueil/hero"] :is(.yk-nav,.yk-card,.yk-article,.yk-contact,.yk-offer,.yk-cta) {
+  --yk-opacite-plan: 38%;
+  --yk-flou-plan: 10px;
+  --yk-opacite-carte: 38%;
+}
+:root .yk-glass[data-vitrine="site/navigation"] :is(.yk-nav,.yk-card,.yk-article,.yk-contact,.yk-offer,.yk-cta) {
+  --yk-opacite-plan: 15%;
+  --yk-flou-plan: 10px;
+  --yk-opacite-carte: 15%;
+}
+:root .yk-glass[data-vitrine="accueil/missions"] :is(.yk-nav,.yk-card,.yk-article,.yk-contact,.yk-offer,.yk-cta) {
+  --yk-opacite-plan: 15%;
+  --yk-flou-plan: 10px;
+  --yk-opacite-carte: 15%;
+}
+:root .yk-glass[data-vitrine="accueil/partenaires"] :is(.yk-nav,.yk-card,.yk-article,.yk-contact,.yk-offer,.yk-cta) {
+  --yk-opacite-plan: 15%;
+  --yk-flou-plan: 10px;
+  --yk-opacite-carte: 15%;
+}
+:root .yk-glass[data-vitrine="accueil/methode"] :is(.yk-nav,.yk-card,.yk-article,.yk-contact,.yk-offer,.yk-cta) {
+  --yk-opacite-plan: 15%;
+  --yk-flou-plan: 10px;
+  --yk-opacite-carte: 15%;
+}
+:root .yk-glass[data-vitrine="accueil/contributions"] :is(.yk-nav,.yk-card,.yk-article,.yk-contact,.yk-offer,.yk-cta) {
+  --yk-opacite-plan: 15%;
+  --yk-flou-plan: 10px;
+  --yk-opacite-carte: 15%;
+}
+:root .yk-glass[data-vitrine="accueil/journal"] :is(.yk-nav,.yk-card,.yk-article,.yk-contact,.yk-offer,.yk-cta) {
+  --yk-opacite-plan: 15%;
+  --yk-flou-plan: 10px;
+  --yk-opacite-carte: 15%;
+}
+:root .yk-glass[data-vitrine="accueil/contact"] :is(.yk-nav,.yk-card,.yk-article,.yk-contact,.yk-offer,.yk-cta) {
+  --yk-opacite-plan: 15%;
+  --yk-flou-plan: 10px;
+  --yk-opacite-carte: 15%;
+}
+:root .yk-glass[data-vitrine="missions/exemples"] :is(.yk-nav,.yk-card,.yk-article,.yk-contact,.yk-offer,.yk-cta) {
+  --yk-opacite-plan: 15%;
+  --yk-flou-plan: 10px;
+  --yk-opacite-carte: 15%;
+}
+:root .yk-glass[data-vitrine="missions/formulaire"] :is(.yk-nav,.yk-card,.yk-article,.yk-contact,.yk-offer,.yk-cta) {
+  --yk-opacite-plan: 76%;
+  --yk-flou-plan: 10px;
+  --yk-opacite-carte: 76%;
+}
+:root .yk-glass[data-vitrine="contact/formulaire"] :is(.yk-nav,.yk-card,.yk-article,.yk-contact,.yk-offer,.yk-cta) {
+  --yk-opacite-plan: 76%;
+  --yk-flou-plan: 10px;
+  --yk-opacite-carte: 76%;
+}
+:root .yk-glass[data-vitrine="journal/filtres"] :is(.yk-nav,.yk-card,.yk-article,.yk-contact,.yk-offer,.yk-cta) {
+  --yk-opacite-plan: 38%;
+  --yk-flou-plan: 10px;
+  --yk-opacite-carte: 38%;
+}
+:root .yk-glass[data-vitrine="journal/resultats"] :is(.yk-nav,.yk-card,.yk-article,.yk-contact,.yk-offer,.yk-cta) {
+  --yk-opacite-plan: 15%;
+  --yk-flou-plan: 10px;
+  --yk-opacite-carte: 15%;
+}
+:root .yk-glass[data-vitrine="journal/pagination"] :is(.yk-nav,.yk-card,.yk-article,.yk-contact,.yk-offer,.yk-cta) {
+  --yk-opacite-plan: 38%;
+  --yk-flou-plan: 10px;
+  --yk-opacite-carte: 38%;
+}
+:root .yk-glass[data-vitrine="article/entete"] :is(.yk-nav,.yk-card,.yk-article,.yk-contact,.yk-offer,.yk-cta) {
+  --yk-opacite-plan: 38%;
+  --yk-flou-plan: 10px;
+  --yk-opacite-carte: 38%;
+}
+:root .yk-glass[data-vitrine="article/texte"] :is(.yk-nav,.yk-card,.yk-article,.yk-contact,.yk-offer,.yk-cta) {
+  --yk-opacite-plan: 15%;
+  --yk-flou-plan: 10px;
+  --yk-opacite-carte: 15%;
+}
+:root .yk-glass[data-vitrine="mentions-legales/texte"] :is(.yk-nav,.yk-card,.yk-article,.yk-contact,.yk-offer,.yk-cta) {
+  --yk-opacite-plan: 15%;
+  --yk-flou-plan: 10px;
+  --yk-opacite-carte: 15%;
+}
+:root .yk-glass[data-vitrine="confidentialite/texte"] :is(.yk-nav,.yk-card,.yk-article,.yk-contact,.yk-offer,.yk-cta) {
+  --yk-opacite-plan: 15%;
+  --yk-flou-plan: 10px;
+  --yk-opacite-carte: 15%;
+}
+:root .yk-glass[data-vitrine="article/suite"] :is(.yk-nav,.yk-card,.yk-article,.yk-contact,.yk-offer,.yk-cta) {
+  --yk-opacite-plan: 15%;
+  --yk-flou-plan: 10px;
+  --yk-opacite-carte: 15%;
+}
+:root .yk-glass[data-vitrine="404/erreur"] :is(.yk-nav,.yk-card,.yk-article,.yk-contact,.yk-offer,.yk-cta) {
+  --yk-opacite-plan: 38%;
+  --yk-flou-plan: 10px;
+  --yk-opacite-carte: 38%;
+}
+:root .yk-glass[data-vitrine="500/erreur"] :is(.yk-nav,.yk-card,.yk-article,.yk-contact,.yk-offer,.yk-cta) {
+  --yk-opacite-plan: 38%;
+  --yk-flou-plan: 10px;
+  --yk-opacite-carte: 38%;
+}
+:root .yk-glass[data-vitrine="maintenance/erreur"] :is(.yk-nav,.yk-card,.yk-article,.yk-contact,.yk-offer,.yk-cta) {
+  --yk-opacite-plan: 38%;
+  --yk-flou-plan: 10px;
+  --yk-opacite-carte: 38%;
+}
+:root .yk-glass[data-vitrine="site/pied"] :is(.yk-nav,.yk-card,.yk-article,.yk-contact,.yk-offer,.yk-cta) {
+  --yk-opacite-plan: 15%;
+  --yk-flou-plan: 10px;
+  --yk-opacite-carte: 15%;
+}
+}

@@ -1,0 +1,90 @@
+/* @block btn */
+/* Bouton · deux variantes. Le principal est l'aplat bleu, un seul par écran ;
+   le secondaire est blanc, avec un contour de contrôle. Sur le bandeau sombre
+   (.yk-btn--on-dark), le principal passe en blanc et le secondaire en contour
+   clair. Trois hauteurs : 44 px (défaut), 36 px, 28 px. Sans variante connue,
+   le bouton prend l'apparence du secondaire. */
+.yk-btn{display:inline-grid;grid-auto-flow:column;align-items:center;justify-content:center;gap:var(--yk-space-2);max-width:100%;min-height:var(--yk-size-control-md);margin:0;padding:0 var(--yk-space-5);border:var(--yk-border-width-hairline) solid var(--yk-border-control);border-radius:var(--yk-radius-md);background:var(--yk-surface);color:var(--yk-text);font-family:var(--yk-font-text);font-size:var(--yk-text-ui);line-height:var(--yk-leading-ui);letter-spacing:var(--yk-tracking-ui);font-weight:var(--yk-weight-medium);text-align:center;text-decoration:none;white-space:nowrap;cursor:pointer;-webkit-user-select:none;user-select:none;transition:transform var(--yk-duration-press) var(--yk-ease-out),background-color var(--yk-duration-hover) var(--yk-ease-out),border-color var(--yk-duration-hover) var(--yk-ease-out),color var(--yk-duration-hover) var(--yk-ease-out)}
+.yk-btn--sm{min-height:var(--yk-size-control-sm);padding:0 var(--yk-space-4);border-radius:var(--yk-radius-sm);font-size:var(--yk-text-small);line-height:var(--yk-leading-small);letter-spacing:var(--yk-tracking-small)}
+.yk-btn--xs{min-height:var(--yk-size-control-xs);padding:0 var(--yk-space-3);gap:var(--yk-space-1);border-radius:var(--yk-radius-sm);font-size:var(--yk-text-small);line-height:var(--yk-leading-small);letter-spacing:var(--yk-tracking-small)}
+.yk-btn--block{display:grid;width:100%}
+/* 36 et 28 px dessinés, 44 px de zone cliquable : une marge invisible au-dessus et
+   au-dessous, et de chaque côté pour un bouton fait d'une icône seule */
+.yk-btn--sm,.yk-btn--xs{position:relative}
+.yk-btn--sm::before,.yk-btn--xs::before{content:"";position:absolute;inset:calc((100% - var(--yk-size-target-min)) / 2) 0}
+.yk-btn--icon.yk-btn--sm::before,.yk-btn--icon.yk-btn--xs::before{inset:calc((100% - var(--yk-size-target-min)) / 2)}
+/* icône seule : un carré, l'icône passe à 20 px en taille normale */
+.yk-btn--icon{width:var(--yk-size-control-md);padding:0}
+.yk-btn--icon.yk-btn--sm{width:var(--yk-size-control-sm)}
+.yk-btn--icon.yk-btn--xs{width:var(--yk-size-control-xs)}
+.yk-btn__icon{display:inline-flex;flex:none}
+.yk-btn__icon svg,.yk-btn__spinner{display:block;width:var(--yk-size-icon-sm);height:var(--yk-size-icon-sm)}
+.yk-btn--icon:not(.yk-btn--sm,.yk-btn--xs) .yk-btn__icon svg{width:var(--yk-size-icon);height:var(--yk-size-icon)}
+/* secondaire : le secondaire est la base de .yk-btn. La règle reste vide ;
+   elle fait exister la classe que plusieurs composants émettent. */
+.yk-btn--secondary{}
+/* principal */
+.yk-btn--primary{border-color:var(--yk-action);background:var(--yk-action);color:var(--yk-on-action);font-weight:var(--yk-weight-semibold)}
+/* sur le bandeau sombre : secondaire en contour clair, principal en blanc */
+.yk-btn--on-dark{border-color:var(--yk-on-dark);background:transparent;color:var(--yk-on-dark)}
+.yk-btn--on-dark.yk-btn--primary{border-color:var(--yk-on-dark);background:var(--yk-on-dark);color:var(--yk-dark-bg)}
+/* survol (pointeur fin) et appui : la couleur change, rien d'autre.
+   Secondaire : le contour passe en encre. Principal : le bleu fonce. */
+.yk-btn:active:not(:disabled,[aria-disabled=true],[aria-busy=true]),.yk-btn[data-state=hover],.yk-btn[data-state=active]{border-color:var(--yk-border-strong)}
+.yk-btn--primary:active:not(:disabled,[aria-disabled=true],[aria-busy=true]),.yk-btn--primary[data-state=hover],.yk-btn--primary[data-state=active]{border-color:var(--yk-action-hover);background:var(--yk-action-hover)}
+.yk-btn--on-dark:active:not(:disabled,[aria-disabled=true],[aria-busy=true]),.yk-btn--on-dark[data-state=hover],.yk-btn--on-dark[data-state=active]{border-color:var(--yk-on-dark);background:var(--yk-dark-watermark)}
+.yk-btn--on-dark.yk-btn--primary:active:not(:disabled,[aria-disabled=true],[aria-busy=true]),.yk-btn--on-dark.yk-btn--primary[data-state=hover],.yk-btn--on-dark.yk-btn--primary[data-state=active]{border-color:var(--yk-on-dark-hover);background:var(--yk-on-dark-hover)}
+@media (hover:hover) and (pointer:fine){
+.yk-btn:hover:not(:disabled,[aria-disabled=true],[aria-busy=true]){border-color:var(--yk-border-strong)}
+.yk-btn--primary:hover:not(:disabled,[aria-disabled=true],[aria-busy=true]){border-color:var(--yk-action-hover);background:var(--yk-action-hover)}
+.yk-btn--on-dark:hover:not(:disabled,[aria-disabled=true],[aria-busy=true]){border-color:var(--yk-on-dark);background:var(--yk-dark-watermark)}
+.yk-btn--on-dark.yk-btn--primary:hover:not(:disabled,[aria-disabled=true],[aria-busy=true]){border-color:var(--yk-on-dark-hover);background:var(--yk-on-dark-hover)}
+}
+/* appui : le bouton descend à 97 % dès que le doigt se pose */
+.yk-btn:active:not(:disabled,[aria-disabled=true],[aria-busy=true]),.yk-btn[data-state=active]{transform:scale(var(--yk-press-scale))}
+/* focus clavier : trait plein de 2 px, décalé de 2 px ; blanc sur le bandeau sombre */
+.yk-btn:focus-visible,.yk-btn[data-state=focus]{outline:var(--yk-border-width-underline) solid var(--yk-focus);outline-offset:2px}
+.yk-btn--on-dark:focus-visible,.yk-btn--on-dark[data-state=focus]{outline-color:var(--yk-on-dark)}
+/* désactivé : gris, sans opacité réduite */
+.yk-btn:disabled,.yk-btn[aria-disabled=true]{border-color:var(--yk-border);background:var(--yk-surface);color:var(--yk-disabled-text);font-weight:var(--yk-weight-medium);cursor:not-allowed}
+.yk-btn--primary:disabled,.yk-btn--primary[aria-disabled=true]{border-color:var(--yk-disabled-bg);background:var(--yk-disabled-bg)}
+.yk-btn--on-dark:disabled,.yk-btn--on-dark[aria-disabled=true]{border-color:var(--yk-disabled-text);background:transparent}
+.yk-btn--on-dark.yk-btn--primary:disabled,.yk-btn--on-dark.yk-btn--primary[aria-disabled=true]{border-color:var(--yk-disabled-bg);background:var(--yk-disabled-bg)}
+/* chargement : les deux faces occupent la même case, le bouton garde donc sa
+   largeur ; seule la face « en cours » reste visible. aria-busy pilote l'état. */
+.yk-btn__face,.yk-btn__busy{grid-area:1/1;display:inline-flex;align-items:center;justify-content:center;gap:inherit}
+.yk-btn[aria-busy=true] .yk-btn__face,.yk-btn:not([aria-busy=true]) .yk-btn__busy{visibility:hidden}
+.yk-btn[aria-busy=true]{cursor:progress}
+.yk-btn__spinner{animation:yk-btn-spin calc(var(--yk-duration-fade) * 4) linear infinite}
+@keyframes yk-btn-spin{to{transform:rotate(360deg)}}
+/* sous 640 px, un libellé trop long passe à la ligne au lieu de déborder */
+@media (max-width:639px){
+.yk-btn{white-space:normal;text-wrap:balance;padding-block:var(--yk-space-2)}
+.yk-btn--xs{padding-block:var(--yk-space-1)}
+}
+.yk-btn--hold {
+  position: relative;
+  touch-action: manipulation;
+  -webkit-touch-callout: none;
+  &:enabled { color: var(--yk-risk); }
+  & .yk-btn__fill {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: inherit;
+    gap: inherit;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    color: var(--yk-on-risk);
+    background: var(--yk-risk);
+    transition: opacity var(--yk-duration-press) var(--yk-ease-out);
+  }
+  &[data-state=active] .yk-btn__fill { opacity: 1; animation-play-state: running; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .yk-btn--hold .yk-btn__fill { animation: yk-hold linear both paused; }
+}
+@keyframes yk-hold { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+/* @endblock */
