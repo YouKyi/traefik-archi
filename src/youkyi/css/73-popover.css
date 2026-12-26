@@ -1,0 +1,22 @@
+/* @block popover */
+/* Panneau ancré · un petit panneau posé contre son déclencheur, au contenu
+   libre : le détail d'un certificat, un réglage rapide, une aide plus longue
+   qu'une infobulle. Blanc, filet encre, rayon de 14 px, ombre de flottant, 320 px
+   au plus. Un titre court et le bouton Fermer de la fenêtre (`.yk-dialog__close`),
+   puis le contenu, en 13 px. Même mouvement que le menu : de 97 % à 100 % en
+   180 ms au pointeur dans les deux sens, d'un coup au clavier. L'attribut
+   natif `popover` n'entre pas dans le socle de navigateurs : la position est
+   en CSS, sans détection des bords, comme l'infobulle. */
+.yk-popover{position:relative;display:inline-flex;vertical-align:middle}
+.yk-popover__panel{position:absolute;z-index:var(--yk-z-dropdown);width:var(--yk-size-panel-md);max-width:calc(100vw - 2 * var(--yk-space-4));padding:var(--yk-space-4) var(--yk-space-4) var(--yk-space-5) var(--yk-space-5);border:var(--yk-border-width-hairline) solid var(--yk-border-strong);border-radius:var(--yk-radius-lg);background:var(--yk-surface);color:var(--yk-text);font-family:var(--yk-font-text);font-size:var(--yk-text-small);line-height:var(--yk-leading-small);letter-spacing:var(--yk-tracking-small);font-weight:var(--yk-weight-regular);text-align:start;white-space:normal}
+.yk-popover--bottom-start .yk-popover__panel{top:calc(100% + var(--yk-space-2));left:0;transform-origin:top left}
+.yk-popover--bottom-end .yk-popover__panel{top:calc(100% + var(--yk-space-2));right:0;transform-origin:top right}
+.yk-popover--top-start .yk-popover__panel{bottom:calc(100% + var(--yk-space-2));left:0;transform-origin:bottom left}
+.yk-popover--top-end .yk-popover__panel{bottom:calc(100% + var(--yk-space-2));right:0;transform-origin:bottom right}
+/* le panneau reçoit le focus à l'ouverture : au clavier, il porte le contour */
+.yk-popover__panel:focus-visible{outline:var(--yk-border-width-underline) solid var(--yk-focus);outline-offset:2px}
+.yk-popover__head{display:flex;align-items:center;justify-content:space-between;gap:var(--yk-space-3);margin-bottom:var(--yk-space-2)}
+.yk-popover__title{margin:0;font-size:var(--yk-text-ui);line-height:var(--yk-leading-ui);letter-spacing:var(--yk-tracking-ui);font-weight:var(--yk-weight-semibold);color:var(--yk-text)}
+.yk-popover__body{color:var(--yk-text-muted)}
+.yk-popover__body>:last-child{margin-bottom:0}
+/* @endblock */

@@ -1,0 +1,531 @@
+/* @block yk-glass */
+:root {
+  --yk-nav-opacity: 15%;
+  --yk-nav-blur: 10px;
+  --yk-nav-highlights: 1;
+  --yk-nav-shadow: var(--yk-shadow-float);
+  --yk-nav-image: 0;
+}
+/* Au-dessus d'une image, le minimum exact qui garde 4,5:1 : sur du noir en clair, sur du blanc en sombre. */
+:root, [data-theme=clair] { --yk-nav-opacity-image: 51%; }
+[data-theme=sombre] { --yk-nav-opacity-image: 66%; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme]) { --yk-nav-opacity-image: 66%; } }
+/* Le reflet de chargement traverse les deux matières une seule fois. */
+@media screen and (forced-colors: none) and (prefers-reduced-motion: no-preference) {
+  .yk-skeleton:not([aria-hidden=true])::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(105deg, transparent 35%, var(--yk-on-dark) 50%, transparent 65%);
+    opacity: .76;
+    animation: yk-skeleton-reflet calc(4 * var(--yk-duration-fade)) linear both;
+  }
+  [data-theme=sombre] .yk-skeleton::after { opacity: .1; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) .yk-skeleton::after { opacity: .1; }
+  }
+  @keyframes yk-skeleton-reflet { from { transform: translateX(-82%); } to { transform: translateX(82%); } }
+}
+@media screen and (forced-colors: none) {
+  @keyframes yk-nav-liens { from { opacity: 0; } }
+  /* Une seule matière, celle de la barre de navigation : face neutre, filet à l'encre, lumière sur l'arête.
+     Tout vient des tokens : une zone d'un autre thème recalcule ces variables avec ses propres valeurs. */
+  .yk-glass, .yk-glass [data-theme] {
+    --yk-lumiere-x: 72%;
+    --yk-lumiere-y: 14%;
+    --yk-lueur: var(--yk-text);
+    --yk-verre-fond: var(--yk-surface);
+    --yk-verre-eclat: color-mix(in srgb, var(--yk-on-dark) 23%, transparent);
+    --yk-verre-bord: color-mix(in srgb, var(--yk-text) 10%, var(--yk-glass-border));
+    --yk-verre-trait: var(--yk-border-control);
+    --yk-verre-relief: inset 0 1px var(--yk-verre-eclat);
+    --yk-verre-filtre: blur(10px) saturate(135%);
+    --yk-verre-face: color-mix(in srgb, var(--yk-verre-fond) 38%, transparent);
+    --yk-verre-controle: var(--yk-verre-face);
+    --yk-verre-panneau: color-mix(in srgb, var(--yk-surface) 90%, transparent);
+    --yk-verre-ombre-controle: var(--yk-shadow-surface), 0 5px 12px -6px color-mix(in srgb, var(--yk-scrim) 32%, transparent);
+  }
+
+  :where(.yk-glass) {
+    & :is(.yk-card, .yk-offer, .yk-offer-factors, .yk-article, .yk-stat, .yk-cta, .yk-contact, .yk-nav,
+          .yk-status, .yk-toc--inline, .yk-datatable:where(:not(.yk-datatable--bare)), .yk-diff, .yk-log) {
+      background-color: var(--yk-verre-face);
+      box-shadow: var(--yk-verre-relief), var(--yk-shadow-surface);
+      -webkit-backdrop-filter: var(--yk-verre-filtre);
+      backdrop-filter: var(--yk-verre-filtre);
+      &:where(:not(.yk-offer--featured, .yk-card--featured)) { border-color: var(--yk-verre-bord); }
+    }
+    & :is(.yk-card, .yk-article, .yk-offer, .yk-stat, .yk-cta, .yk-contact, .yk-offer-factors,
+          .yk-status, .yk-datatable, .yk-toc--inline, .yk-diff, .yk-log) {
+      transition: border-color var(--yk-duration-hover) var(--yk-ease-out),
+                  box-shadow var(--yk-duration-hover) var(--yk-ease-out),
+                  --yk-reflet-v2 var(--yk-duration-fade) var(--yk-ease-in-out);
+    }
+    & .yk-nav:not(.yk-nav--glass) {
+      padding: var(--yk-space-3) var(--yk-space-5);
+      border: var(--yk-border-width-hairline) solid var(--yk-verre-bord);
+      border-radius: var(--yk-radius-2xl);
+    }
+    /* Les repères de statut et les lignes de données gardent leur contraste. */
+    & :is(.yk-alert, .yk-callout, .yk-banner, .yk-skeleton, .yk-empty, .yk-diff__head) {
+      background-color: var(--yk-verre-face);
+      box-shadow: var(--yk-verre-relief);
+      -webkit-backdrop-filter: var(--yk-verre-filtre);
+      backdrop-filter: var(--yk-verre-filtre);
+    }
+    /* Dans une carte en verre, l'état vide et le chargement se posent directement sur sa face. */
+    & :is(.yk-datatable, .yk-log__body) > :is(.yk-empty, .yk-skeleton) {
+      background: none;
+      box-shadow: none;
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+    /* Les lignes du fil se lisent sur la face de sa carte. */
+    & .yk-feed__item { background: none; }
+    & span.yk-tag:where(:not([aria-disabled], .yk-tag--selected)) {
+      background-color: var(--yk-verre-controle);
+      border-width: var(--yk-border-width-hairline);
+      border-color: var(--yk-verre-bord);
+      box-shadow: var(--yk-verre-relief);
+    }
+    & .yk-check__box:where(:not(:disabled + *, :checked + *, :indeterminate + *)),
+    & .yk-radio__circle:where(:not(:disabled + *, :checked + *)),
+    & .yk-otp__cell:where(:not(.yk-field--readonly *, .yk-field--disabled *)),
+    & .yk-steps__num, & .yk-kbd:where(:not(.yk-kbd--combo)), & .yk-marking, & .yk-timeline__dot {
+      background-color: var(--yk-verre-controle);
+      box-shadow: var(--yk-verre-relief), var(--yk-shadow-surface);
+    }
+    /* Le relief laisse intactes les couleurs des actions, des seuils et des états. */
+    & :is(.yk-sev, .yk-finding__status, .yk-stepper__dot, .yk-checklist__mark, .yk-progress__bar,
+          .yk-avatar, .yk-switch__input:enabled + .yk-switch__track,
+          .yk-pagination__page[aria-current=page], .yk-filters__option:is([aria-pressed=true], [aria-checked=true]),
+          .yk-sidebar__link[aria-current=page], .yk-toc__link[aria-current]:where(:not(.yk-lecture__sommaire *))) {
+      box-shadow: inset 0 1px var(--yk-glass-border), var(--yk-shadow-surface);
+    }
+    & .yk-switch__input:enabled + .yk-switch__track::after {
+      box-shadow: var(--yk-verre-relief), var(--yk-shadow-surface);
+    }
+    & .yk-slider__input:enabled::-webkit-slider-thumb { box-shadow: var(--yk-verre-ombre-controle); }
+    & .yk-slider__input:enabled::-moz-range-thumb { box-shadow: var(--yk-verre-ombre-controle); }
+    & .yk-btn--primary:where(:not(:disabled, [aria-disabled=true], .yk-btngroup--attached > *)) {
+      box-shadow: inset 0 1px var(--yk-glass-border), var(--yk-verre-ombre-controle);
+    }
+    & :is(.yk-term, .yk-codeblock) {
+      box-shadow: inset 0 1px var(--yk-code-border), var(--yk-shadow-surface);
+    }
+    /* Une seule ombre et un seul flou par groupe accolé, sans couper les contours de focus. */
+    & .yk-btngroup--attached:where(:has(> .yk-btn--secondary:not(:disabled, [aria-disabled=true], .yk-btn--on-dark))) {
+      border-radius: var(--yk-radius-md);
+      &:has(> :is(.yk-btn--sm, .yk-btn--xs):first-child) { border-radius: var(--yk-radius-sm); }
+      box-shadow: var(--yk-verre-ombre-controle);
+      -webkit-backdrop-filter: var(--yk-verre-filtre);
+      backdrop-filter: var(--yk-verre-filtre);
+    }
+    /* Spécificité faible pour laisser la priorité aux états du DS. */
+    & .yk-btn--secondary:where(:not(:disabled, [aria-disabled=true], .yk-btn--on-dark)),
+    & .yk-field__box:where(:not(.yk-field--readonly *, .yk-field--disabled *, :has(> :disabled))),
+    & :is(.yk-copyfield, .yk-share__row),
+    & .yk-upload__zone:where(:not(.yk-field--disabled *, :active)),
+    & .yk-kv__copy:where(:hover, :focus-visible, [data-state=hover], [data-state=focus]),
+    & .yk-pagination__page:where(:not([aria-current=page])),
+    & .yk-filters__option:where(:not(:disabled, [aria-pressed=true], [aria-checked=true])),
+    & .yk-tag:where(button:not(:disabled, [aria-disabled=true], .yk-tag--selected, [aria-pressed=true])) {
+      background-color: var(--yk-verre-controle);
+      border-color: var(--yk-verre-trait);
+      box-shadow: var(--yk-verre-relief);
+      &:where(:not(.yk-btngroup--attached > *)) {
+        box-shadow: var(--yk-verre-relief), var(--yk-verre-ombre-controle);
+        -webkit-backdrop-filter: var(--yk-verre-filtre);
+        backdrop-filter: var(--yk-verre-filtre);
+      }
+    }
+    @media (hover: hover) and (pointer: fine) {
+      & .yk-upload__zone:where(:hover:has(.yk-upload__input:enabled)) { border-color: var(--yk-border-strong); }
+    }
+    & .yk-btn--secondary:where(:not(:disabled, [aria-disabled=true], .yk-btn--on-dark, .yk-schema__route[aria-pressed=true])) {
+      @media (hover: hover) and (pointer: fine) {
+        &:hover:not([aria-busy=true]) { background-color: var(--yk-action-tint); }
+      }
+      &[data-state=hover] { background-color: var(--yk-action-tint); }
+      &:is(:active, [data-state=active]):not([aria-busy=true]) {
+        background-color: color-mix(in srgb, var(--yk-action) 12%, var(--yk-surface));
+        box-shadow: inset 0 1px 3px var(--yk-glass-border);
+      }
+    }
+
+    /* Un fond plus dense protège la lecture au-dessus d'un contenu défilant. */
+    & :is(.yk-menu__list, .yk-popover__panel, .yk-combobox__popup, .yk-tooltip__bubble, .yk-chart__tip,
+          .yk-toast, .yk-page__skip, .yk-skip, .yk-dialog, .yk-drawer, .yk-command, .yk-appshell__bar) {
+      background-color: var(--yk-verre-panneau);
+      border-color: var(--yk-verre-bord);
+      box-shadow: var(--yk-verre-relief), var(--yk-shadow-float);
+      -webkit-backdrop-filter: var(--yk-verre-filtre);
+      backdrop-filter: var(--yk-verre-filtre);
+    }
+    & :is(.yk-dialog, .yk-drawer, .yk-command) {
+      box-shadow: var(--yk-verre-relief), var(--yk-shadow-modal);
+    }
+  }
+  .yk-segmented:has(.yk-segmented__track :checked) {
+    /* Masque de texte commun aux deux matières. Une option et quatre de réserve de chaque côté. */
+    @supports (background-clip: text) {
+      & .yk-segmented__option {
+        --yk-segment-rang: 0;
+        &:nth-child(2) { --yk-segment-rang: 1; }
+        &:nth-child(3) { --yk-segment-rang: 2; }
+        &:nth-child(4) { --yk-segment-rang: 3; }
+        &:nth-child(5) { --yk-segment-rang: 4; }
+        & :enabled + .yk-segmented__face {
+          background-image: linear-gradient(90deg, var(--yk-text) calc(400% / 9),
+            var(--yk-action-hover) 0 calc(500% / 9), var(--yk-text) 0);
+          background-size: 900% 100%;
+          background-position: calc(100% * (4 + var(--yk-segment-rang) - var(--yk-segment-position)) / 8) 0;
+          background-clip: text;
+          -webkit-text-fill-color: transparent;
+        }
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        & .yk-segmented__track:not(:has(:focus-visible)) :enabled + .yk-segmented__face {
+          transition: background-position var(--yk-duration-panel) var(--yk-ease-out), color var(--yk-duration-hover) var(--yk-ease-out);
+        }
+      }
+    }
+    &:where(.yk-glass *) .yk-segmented__track {
+      outline: none;
+      background: var(--yk-verre-controle);
+      box-shadow: inset 0 0 0 1px var(--yk-verre-bord), var(--yk-verre-relief), var(--yk-verre-ombre-controle);
+      &:has(:enabled) {
+        -webkit-backdrop-filter: var(--yk-verre-filtre);
+        backdrop-filter: var(--yk-verre-filtre);
+      }
+      &::before {
+        --yk-reflet: color-mix(in srgb, var(--yk-action) 32%, transparent);
+        background: radial-gradient(ellipse 66% 40% at 50% 110%, var(--yk-reflet), transparent),
+          color-mix(in srgb, var(--yk-action-tint) 87%, var(--yk-verre-face));
+        box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--yk-action) 70%, transparent),
+          inset 0 2px var(--yk-verre-eclat), var(--yk-shadow-surface);
+      }
+    }
+  }
+  @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+    .yk-glass, .yk-glass [data-theme] {
+      --yk-verre-face: var(--yk-surface);
+      --yk-verre-controle: var(--yk-surface);
+      --yk-verre-panneau: var(--yk-surface);
+      --yk-verre-filtre: none;
+      --yk-glass: var(--yk-surface);
+    }
+  }
+}
+
+/* Catalogue · la profondeur du contenant et celle des commandes sont indépendantes. */
+@media screen and (forced-colors: none) and (prefers-contrast: no-preference) {
+  /* Le fond du bouton dans une carte reste neutre, même au survol. Le bouton principal d'un formulaire
+     de contact ou d'un appel à l'action reste plein : c'est l'action de la page. */
+  .yk-glass, .yk-glass [data-theme] {
+    --yk-verre-interieur: color-mix(in srgb, var(--yk-surface) 85%, transparent);
+    @supports (color: rgb(from currentColor r g b)) {
+      --yk-verre-interieur: rgb(from var(--yk-glass) r g b / 85%);
+    }
+    @media (prefers-reduced-transparency: reduce) { --yk-verre-interieur: var(--yk-surface); }
+  }
+  .yk-glass :is(.yk-card, .yk-article, .yk-offer, .yk-offer-factors, .yk-stat, .yk-cta, .yk-contact,
+        .yk-status, .yk-datatable:not(.yk-datatable--bare), .yk-toc--inline, .yk-diff, .yk-log) {
+    & .yk-btn:not(:disabled, [aria-disabled=true], .yk-btn--on-dark, [data-leaving], :where(.yk-schema__route)[aria-pressed=true], :where(.yk-cta, .yk-contact) .yk-btn--primary) {
+      background-color: var(--yk-verre-interieur);
+      border-color: var(--yk-verre-trait);
+      color: var(--yk-text);
+      transition-property: transform, border-color, color;
+      &:where(:not(.yk-btngroup--attached > *)) {
+        -webkit-backdrop-filter: var(--yk-verre-filtre);
+        backdrop-filter: var(--yk-verre-filtre);
+      }
+      &.yk-btn--primary {
+        color: var(--yk-action-hover);
+        border-color: color-mix(in srgb, var(--yk-action) 60%, var(--yk-verre-trait));
+      }
+      @media (hover: hover) and (pointer: fine) {
+        &:hover:not([aria-busy=true]) { border-color: var(--yk-action); color: var(--yk-action-hover); }
+      }
+      &[data-state=hover] { border-color: var(--yk-action); color: var(--yk-action-hover); }
+      &:is(:active, [data-state=active]):not([aria-busy=true]) {
+        border-color: var(--yk-action-hover);
+        box-shadow: var(--yk-verre-relief);
+      }
+    }
+  }
+
+  .yk-glass {
+    & :is(.yk-contact, form.yk-card) { --yk-opacite-carte: 76%; }
+    & :is(.yk-card, .yk-article, .yk-offer, .yk-offer-factors, .yk-stat, .yk-cta, .yk-contact,
+          .yk-status, .yk-datatable:not(.yk-datatable--bare), .yk-toc--inline, .yk-diff, .yk-log) {
+      --yk-ombre-carte: var(--yk-shadow-surface);
+      background-color: color-mix(in srgb, var(--yk-verre-fond) var(--yk-opacite-carte, 15%), transparent);
+      box-shadow: var(--yk-verre-relief), var(--yk-ombre-carte);
+      &:is(a.yk-card, .yk-article, .yk-offer)[data-state=hover] { --yk-ombre-carte: var(--yk-shadow-float); }
+      @media (hover: hover) and (pointer: fine) {
+        &:is(a.yk-card, .yk-article, .yk-offer):hover { --yk-ombre-carte: var(--yk-shadow-float); }
+      }
+      @media (prefers-reduced-transparency: reduce) { background-color: var(--yk-surface); }
+    }
+
+    & :is(.yk-nav, .yk-appshell__bar, .yk-menu__list, .yk-combobox__popup,
+          .yk-popover__panel, .yk-tooltip__bubble, .yk-chart__tip, .yk-toast, .yk-page__skip, .yk-skip,
+          .yk-dialog, .yk-drawer, .yk-command) {
+      --yk-opacite-plan: 86%;
+      --yk-flou-plan: 12px;
+      --yk-intensite: .38;
+      --yk-ombre-plan: var(--yk-shadow-float);
+      &:is(.yk-appshell__bar, .yk-menu__list, .yk-combobox__popup) { --yk-opacite-plan: 80%; }
+      &:is(.yk-dialog, .yk-drawer, .yk-command) {
+        --yk-opacite-plan: 92%;
+        --yk-flou-plan: 16px;
+        --yk-intensite: .28;
+        --yk-ombre-plan: var(--yk-shadow-modal);
+      }
+      background-color: color-mix(in srgb, var(--yk-verre-fond) max(var(--yk-opacite-plan), var(--yk-opacite-min, 0%)), transparent);
+      -webkit-backdrop-filter: blur(var(--yk-flou-plan)) saturate(135%);
+      backdrop-filter: blur(var(--yk-flou-plan)) saturate(135%);
+      box-shadow: inset 0 1px color-mix(in srgb, var(--yk-on-dark) calc(60% * var(--yk-intensite)), transparent), var(--yk-ombre-plan);
+      @media (prefers-reduced-transparency: reduce) {
+        background-color: var(--yk-surface);
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+      }
+    }
+    & .yk-nav, & .yk-nav__group:not(.yk-nav__group--inline) > .yk-menu__list {
+      --yk-opacite-plan: var(--yk-nav-opacity);
+      --yk-opacite-min: calc(var(--yk-nav-image) * var(--yk-nav-opacity-image));
+      --yk-flou-plan: var(--yk-nav-blur);
+      --yk-intensite: calc(.38 * var(--yk-nav-highlights));
+      --yk-ombre-plan: var(--yk-nav-shadow);
+    }
+    /* La rubrique posée sur l'image d'un article reste sombre dans les deux thèmes, comme l'image.
+       58 % : le minimum exact qui garde 4,5:1 en blanc, même sur une image blanche. */
+    & .yk-article__media--image .yk-article__cat {
+      background: color-mix(in srgb, var(--yk-dark-bg) 58%, transparent);
+      box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--yk-on-dark) 17%, transparent), var(--yk-verre-relief);
+      -webkit-backdrop-filter: var(--yk-verre-filtre);
+      backdrop-filter: var(--yk-verre-filtre);
+      @media (prefers-reduced-transparency: reduce) { background: var(--yk-dark-bg); }
+    }
+    /* La densité suit le défilement : le fondu du Classique la ferait arriver après l'image. */
+    @media (prefers-reduced-motion: no-preference) {
+      & .yk-nav-frame .yk-nav {
+        transition-duration: var(--yk-duration-fade), var(--yk-duration-fade), var(--yk-duration-fade), 0s, var(--yk-duration-popover);
+      }
+    }
+    /* Sur la barre elle-même, le filtre empêche les listes de flouter la page. */
+    & .yk-nav:has(.yk-nav__group:not(.yk-nav__group--inline)) {
+      isolation: isolate;
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+      &:not(.yk-nav--glass) { position: relative; }
+      &::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        border-radius: inherit;
+        pointer-events: none;
+        -webkit-backdrop-filter: blur(var(--yk-flou-plan)) saturate(135%);
+        backdrop-filter: blur(var(--yk-flou-plan)) saturate(135%);
+        @media (prefers-reduced-transparency: reduce) { content: none; }
+      }
+      /* L’ancienne variante garde son liseré en haut de la barre. */
+      &.yk-nav--glass::before { height: auto; background-size: 100% 1px; background-repeat: no-repeat; }
+    }
+    /* Un fondu de la liste entière laisserait la page lisible au début de l’ouverture. */
+    & .yk-nav__group[data-open]:not(.yk-nav__group--inline, [data-instant]) > .yk-menu__list {
+      transition-property: transform;
+      @media (prefers-reduced-motion: no-preference) {
+        & > li { animation: yk-nav-liens var(--yk-duration-popover) var(--yk-ease-out); }
+      }
+    }
+    @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+      & .yk-nav[data-yk-folded],
+      & .yk-nav__group:not(.yk-nav__group--inline) > .yk-menu__list { --yk-opacite-plan: 100%; }
+    }
+    & :is(.yk-card__text, .yk-popover__body, .yk-dialog__body) {
+      color: color-mix(in srgb, var(--yk-text) 94%, var(--yk-text-muted));
+    }
+  }
+}
+
+/* La lumière reste sur l'arête, jamais sur la face. De la couleur du texte, elle renforce le filet dans les deux thèmes. */
+@property --yk-reflet-v2 {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+:where(.yk-glass) :is(.yk-upload__zone, .yk-segmented__face, .yk-badge, .yk-callout, .yk-alert, .yk-banner),
+  :where(.yk-glass) :is(.yk-card, .yk-offer, .yk-article, .yk-stat, .yk-cta, .yk-contact,
+    .yk-offer-factors, .yk-status, .yk-datatable:where(:not(.yk-datatable--bare)), .yk-toc--inline, .yk-diff, .yk-log) {
+  --yk-source: var(--yk-lumiere-x) var(--yk-lumiere-y);
+  --yk-reflet-v2: var(--yk-eclat-v2, 0);
+  --yk-rayons-bord: 42% 76%;
+  @media (prefers-reduced-motion: reduce) { --yk-source: 72% 14%; }
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+    pointer-events: none;
+    padding: 1px;
+    background:
+      radial-gradient(ellipse var(--yk-rayons-bord) at var(--yk-source),
+        color-mix(in srgb, var(--yk-lueur) calc(100% * var(--yk-reflet-v2)), transparent), transparent),
+      linear-gradient(var(--yk-filet, transparent) 0 0);
+    mask: linear-gradient(white 0 0) content-box, linear-gradient(white 0 0);
+    mask-composite: exclude;
+  }
+  &:not(.yk-upload__zone, .yk-segmented__face, .yk-badge, .yk-callout, .yk-alert, .yk-banner) {
+    position: relative;
+    isolation: isolate;
+    --yk-filet: var(--yk-verre-bord);
+    /* Les rayons suivent les petits écrans et restent fixes quand la carte grandit. */
+    --yk-rayons-bord: min(26vw, 104px) min(23vw, 92px);
+    &.yk-diff { --yk-rayons-bord: min(24vw, 104px) min(16vw, 68px); }
+    /* Une préférence de transparence inconnue ne doit pas désactiver le filet. */
+    @media screen and (forced-colors: none) and (prefers-contrast: no-preference) {
+      &:where(:not(.yk-toc--inline, .yk-diff, .yk-log)) { border-radius: var(--yk-radius-2xl); }
+      &:not(.yk-card--featured, .yk-offer--featured) {
+        border-color: transparent;
+        /* Ces trois surfaces coupent ce qui dépasse : sans bordure, le filet se pose sur leur arête. */
+        &:where(.yk-article, .yk-diff, .yk-log) { border-width: 0; }
+        &:not(.yk-article, .yk-diff, .yk-log)::before { inset: -1px; }
+        @media (prefers-reduced-transparency: reduce) { border: var(--yk-border-width-hairline) solid var(--yk-border-control); }
+      }
+    }
+    &:is(.yk-card--featured, .yk-offer--featured)::before { content: none; }
+    &:is(:focus-visible, :active, [data-state=hover]) { --yk-eclat-v2: .48; }
+    @media (hover: hover) and (pointer: fine) {
+      &:hover { --yk-eclat-v2: .48; }
+    }
+    @media print, (prefers-reduced-transparency: reduce), (forced-colors: active), (prefers-contrast: more) {
+      &::before { content: none; }
+    }
+  }
+}
+/* Sur une commande, la lumière reste sur le bord. Le ::before des petits boutons
+   conserve sa zone de prise et le ::after des champs leur contour de validation. */
+@media screen and (forced-colors: none) and (prefers-contrast: no-preference) {
+  :where(.yk-glass) :is(.yk-btn, .yk-nav, .yk-field__box, .yk-pagination__page):where(:not(
+      :disabled, [aria-disabled=true], .yk-field--readonly *, .yk-field--disabled *, .yk-btngroup *, .yk-upload *)) {
+    &:where(.yk-btn, .yk-nav:not(.yk-nav--glass)) { position: relative; }
+    &:where(.yk-field__box)::before, &:where(:not(.yk-field__box))::after {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      border-radius: inherit;
+      pointer-events: none;
+      padding: 1px;
+      background: radial-gradient(ellipse 52% 130% at var(--yk-lumiere-x) var(--yk-lumiere-y),
+        var(--yk-lueur), transparent);
+      mask: linear-gradient(white 0 0) content-box, linear-gradient(white 0 0);
+      mask-composite: exclude;
+      opacity: 0;
+      transition: opacity var(--yk-duration-fade) var(--yk-ease-in-out);
+      @media (prefers-reduced-transparency: reduce) { content: none; }
+    }
+    @media (hover: hover) and (pointer: fine) {
+      &:where(.yk-field__box:hover:not(:focus-within))::before, &:where(:hover:not(.yk-field__box))::after { opacity: .48; }
+      &:where(.yk-nav:hover)::after { opacity: var(--yk-intensite, .48); }
+    }
+  }
+}
+
+/* Le survol simulé et le survol réel allument la même surface. */
+.yk-glass {
+  & :is(.yk-upload__zone, .yk-segmented__option, .yk-badge, .yk-callout, .yk-alert, .yk-banner,
+        .yk-btn, .yk-filters__option, .yk-check, .yk-switch) {
+    --yk-allume: 0;
+    --yk-intensite-survol: 1;
+    &.yk-badge { --yk-intensite-survol: .4; }
+    &:where([data-state=hover], .yk-upload[data-state=hover] > .yk-upload__zone) { --yk-allume: var(--yk-intensite-survol); }
+    @media (hover: hover) and (pointer: fine) {
+      &:where(:hover) { --yk-allume: var(--yk-intensite-survol); }
+    }
+    &:where(:disabled, [aria-disabled=true], [aria-busy=true], :has(> input:disabled),
+            .yk-field--readonly *, .yk-field--disabled *) { --yk-allume: 0; }
+  }
+  & :is(.yk-upload__zone, .yk-callout, .yk-alert, .yk-banner, .yk-badge, .yk-segmented__face) {
+    position: relative;
+    isolation: isolate;
+    --yk-eclat-v2: .68;
+    &::before {
+      inset: -1px;
+      opacity: calc(var(--yk-allume, 0) * .7);
+      transition: opacity var(--yk-duration-fade) var(--yk-ease-in-out);
+    }
+  }
+  & :is(.yk-segmented__face, .yk-badge) { --yk-rayons-bord: 62% 116%; }
+  & .yk-segmented__face {
+    &::before { inset: var(--yk-segment-retrait) 2px; border-radius: var(--yk-segment-angle); }
+  }
+  & .yk-segmented__input:checked + .yk-segmented__face {
+    &::before { inset-inline: 0; }
+  }
+  & :is(.yk-field--error, .yk-upload--dragover, .yk-upload--refused, [data-state=dragover]) .yk-upload__zone::before,
+  & :is(.yk-callout--danger, .yk-alert, .yk-banner)::before { content: none; }
+
+  /* Les petites commandes gardent leur cible tactile et leur pseudo-élément natif. */
+  & :is(:where(.yk-btngroup, .yk-upload) .yk-btn, .yk-filters__option, .yk-check__box, .yk-switch__track) {
+    position: relative;
+    isolation: isolate;
+    &:where(.yk-btn)::after, &:where(:not(.yk-btn))::before {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      border-radius: inherit;
+      z-index: -1;
+      pointer-events: none;
+      padding: 1px;
+      background: radial-gradient(ellipse 52% 130% at var(--yk-lumiere-x) var(--yk-lumiere-y), var(--yk-lueur), transparent);
+      mask: linear-gradient(white 0 0) content-box, linear-gradient(white 0 0);
+      mask-composite: exclude;
+      opacity: calc(var(--yk-allume, 0) * .62);
+      transition: opacity var(--yk-duration-fade) var(--yk-ease-in-out);
+    }
+  }
+
+  & .yk-badge {
+    --yk-ton: var(--yk-text-muted);
+    --yk-teinte: 4%;
+    &.yk-badge--info { --yk-ton: var(--yk-action); }
+    &.yk-badge--verified { --yk-ton: var(--yk-verified); }
+    &.yk-badge--risk { --yk-ton: var(--yk-risk); }
+    &.yk-badge--solid { --yk-teinte: 19%; }
+    border: 1px solid color-mix(in srgb, var(--yk-ton) 36%, transparent);
+    color: color-mix(in srgb, var(--yk-ton) 76%, var(--yk-text));
+    background: color-mix(in srgb, var(--yk-ton) var(--yk-teinte), var(--yk-verre-face));
+    box-shadow: none;
+    -webkit-backdrop-filter: var(--yk-verre-filtre);
+    backdrop-filter: var(--yk-verre-filtre);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .yk-glass :is(.yk-btn, .yk-filters__option, .yk-check__box, .yk-switch__track) {
+    &::before, &::after { --yk-lumiere-x: 50%; --yk-lumiere-y: 50%; }
+  }
+}
+@media print, (forced-colors: active), (prefers-contrast: more), (prefers-reduced-transparency: reduce) {
+  .yk-glass .yk-btn::after,
+  .yk-glass :is(.yk-upload__zone, .yk-callout, .yk-alert, .yk-banner, .yk-segmented__face, .yk-badge, .yk-filters__option, .yk-check__box, .yk-switch__track)::before { content: none; }
+  .yk-glass .yk-badge {
+    background: var(--yk-surface);
+    color: var(--yk-ton);
+    border-color: currentColor;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+.yk-glass .yk-nav .yk-nav__group--inline > .yk-menu__list {
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+/* @endblock */

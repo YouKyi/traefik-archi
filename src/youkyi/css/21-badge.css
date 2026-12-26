@@ -1,0 +1,30 @@
+/* @block badge */
+/* Badge : une marque compacte en capitales (environnement, état technique), au
+   gabarit de l'étiquette de sévérité : 24 px, rayon 6, IBM Plex Mono 11.
+   Le mot porte toujours l'information ; le contour ou l'aplat ne fait que la
+   confirmer. Tons : neutre, information, vérifié, risque. L'aplat (`--solid`)
+   est réservé au neutre, au vérifié et au risque : le bleu plein reste l'action. */
+.yk-badge {
+  display: inline-flex;
+  align-items: center;
+  height: var(--yk-size-badge);
+  padding: 0 var(--yk-space-2);
+  border: var(--yk-border-width-strong) solid var(--yk-border-control);
+  border-radius: var(--yk-radius-xs);
+  background: transparent;
+  color: var(--yk-text-muted);
+  font-family: var(--yk-font-mono);
+  font-size: var(--yk-text-label);
+  line-height: var(--yk-leading-label);
+  letter-spacing: var(--yk-tracking-label);
+  font-weight: var(--yk-weight-medium);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.yk-badge--info { border-color: var(--yk-action-tint); background: var(--yk-action-tint); color: var(--yk-action); }
+.yk-badge--verified { border-color: var(--yk-verified); color: var(--yk-verified); }
+.yk-badge--risk { border-color: var(--yk-risk); color: var(--yk-risk); }
+.yk-badge--solid { border-color: var(--yk-selected); background: var(--yk-selected); color: var(--yk-on-selected); }
+.yk-badge--verified.yk-badge--solid { border-color: var(--yk-verified); background: var(--yk-verified); color: var(--yk-on-verified); }
+.yk-badge--risk.yk-badge--solid { border-color: var(--yk-risk); background: var(--yk-risk); color: var(--yk-on-risk); }
+/* @endblock */

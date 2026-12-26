@@ -1,0 +1,125 @@
+/* @block adaptation */
+@media screen {
+  /* Firefox coupe le fondu sur display:none. Comme pour les menus, seule la visibilité attend. */
+  @media (prefers-reduced-motion: no-preference) {
+    .yk-combobox:not([data-instant]) .yk-combobox__popup {
+      display: block;
+      transition: opacity var(--yk-duration-hover) var(--yk-ease-out), visibility 0s;
+      &[inert] {
+        visibility: hidden;
+        transition-delay: 0s, var(--yk-duration-hover);
+      }
+    }
+  }
+  .yk-combobox[data-state=open] .yk-combobox__popup,
+  .yk-apercu-popover .yk-popover__panel {
+    position: static;
+    margin-top: var(--yk-space-2);
+  }
+  .yk-apercu-popover { min-width: 0; }
+  .yk-apercu-popover .yk-popover { display: flex; flex-direction: column; align-items: flex-start; }
+  .yk-apercu-popover .yk-popover__panel { max-width: 100%; }
+  @media (max-width: 459px) {
+    .yk-btngroup--attached > .yk-btn--secondary:not(.yk-btn--icon) { padding-inline: var(--yk-space-2); }
+  }
+  @media (max-width: 379px) {
+    .yk-btngroup--attached > .yk-btn--secondary:not(.yk-btn--icon) {
+      padding-inline: var(--yk-space-1);
+      font-size: var(--yk-text-caption);
+    }
+    .yk-lockup__baseline { white-space: normal; text-wrap: balance; }
+    .yk-popover__panel { max-width: calc(100vw - 2 * var(--yk-space-5) - var(--yk-space-4)); }
+  }
+}
+@media screen and (forced-colors: none) {
+  .yk-combobox__popup {
+    scrollbar-width: thin;
+    scrollbar-color: var(--yk-border-control) transparent;
+  }
+  .yk-combobox:not([data-state=open]) .yk-combobox__popup {
+    top: calc(100% + var(--yk-space-2));
+  }
+
+  /* Les deux finitions partagent le mouvement, les cibles et le focus. */
+  .yk-segmented:has(.yk-segmented__track :checked) {
+    --yk-segment-position: 0;
+    --yk-segment-retrait: var(--yk-space-1);
+    --yk-segment-angle: var(--yk-radius-sm);
+    max-width: 100%;
+    &.yk-segmented--sm { --yk-segment-retrait: 3px; --yk-segment-angle: var(--yk-radius-xs); }
+    &.yk-segmented--xs { --yk-segment-retrait: 2px; --yk-segment-angle: var(--yk-radius-xs); }
+    & .yk-segmented__track {
+      position: relative;
+      display: inline-grid;
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(0, 1fr);
+      padding-inline: var(--yk-segment-retrait);
+      border-radius: calc(var(--yk-segment-angle) + var(--yk-segment-retrait));
+      background: var(--yk-surface);
+      outline: 1px solid var(--yk-border);
+      outline-offset: -1px;
+
+      /* Les deux à cinq options fonctionnent aussi en HTML sans React. */
+      &:has(> :nth-child(2) > :checked) { --yk-segment-position: 1; }
+      &:has(> :nth-child(3) > :checked) { --yk-segment-position: 2; }
+      &:has(> :nth-child(4) > :checked) { --yk-segment-position: 3; }
+      &:has(> :nth-child(5) > :checked) { --yk-segment-position: 4; }
+      &::before {
+        content: "";
+        position: absolute;
+        grid-column: 1 / 2;
+        inset: var(--yk-segment-retrait) 0;
+        transform: translateX(calc(100% * var(--yk-segment-position)));
+        border-radius: var(--yk-segment-angle);
+        background: var(--yk-action-tint);
+        pointer-events: none;
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        &:not(:has(:focus-visible))::before {
+          transition: transform var(--yk-duration-panel) var(--yk-ease-out);
+        }
+      }
+    }
+    & .yk-segmented__option { margin: 0; }
+    & .yk-segmented__option .yk-segmented__face {
+      --yk-press-scale: 1;
+      padding-inline: var(--yk-space-3);
+      border: 0;
+      border-radius: calc(var(--yk-segment-angle) + var(--yk-segment-retrait));
+      box-shadow: none;
+      background: transparent;
+      outline-offset: -2px;
+      transform: none;
+    }
+    &.yk-segmented--xs .yk-segmented__face { padding-inline: var(--yk-space-2); }
+    & .yk-segmented__input:enabled:checked + .yk-segmented__face { color: var(--yk-action-hover); }
+    /* Le fond de survol reste hors du flux des icônes et des libellés. */
+    & .yk-segmented__option:has(> :enabled:not(:checked)) {
+      &::after {
+        content: "";
+        position: absolute;
+        inset: var(--yk-segment-retrait) 2px;
+        border-radius: var(--yk-segment-angle);
+        transition: background-color var(--yk-duration-hover) var(--yk-ease-out);
+        pointer-events: none;
+      }
+      &[data-state=hover]::after { background: var(--yk-glass-border); }
+      @media (hover: hover) and (pointer: fine) {
+        &:hover::after { background: var(--yk-glass-border); }
+      }
+    }
+    &:disabled .yk-segmented__track {
+      outline: 1px solid var(--yk-border);
+      outline-offset: -1px;
+      background: var(--yk-bg);
+      &::before { background: var(--yk-disabled-bg); box-shadow: none; }
+    }
+    @media (max-width: 639px) {
+      & .yk-segmented__option .yk-segmented__face { padding-inline: var(--yk-space-2); }
+    }
+    @media (max-width: 374px) {
+      & .yk-segmented__option .yk-segmented__face { padding-inline: var(--yk-space-1); font-size: var(--yk-text-caption); }
+    }
+  }
+}
+/* @endblock */

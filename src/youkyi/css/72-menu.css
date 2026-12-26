@@ -1,0 +1,44 @@
+/* @block menu */
+/* Menu d'actions · ouvert par un bouton (`.yk-btn` et son chevron), il propose
+   des actions sur un objet : un hôte, un certificat, une règle. Blanc, filet
+   encre, rayon de 12 px, ombre de flottant. Un élément par ligne : icône
+   facultative, libellé, raccourci en IBM Plex Mono. Le séparateur est un filet
+   clair ; l'action destructive est en rouge et vient en dernier. Ouvert au
+   pointeur, le menu part de son bouton, de 88 % à 100 %, en 180 ms ; ouvert au
+   clavier, il paraît et disparaît d'un coup. La position
+   est en CSS seul : `placement` choisit le côté et l'alignement, sans
+   détection des bords. L'attribut natif `popover` n'entre pas dans le socle
+   de navigateurs (Safari 16.4, Firefox 121). */
+.yk-menu{position:relative;display:inline-flex;vertical-align:middle}
+.yk-menu__chevron{display:block;width:var(--yk-size-icon-sm);height:var(--yk-size-icon-sm);fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform var(--yk-duration-popover) var(--yk-ease-out)}
+.yk-menu__trigger[aria-expanded=true] .yk-menu__chevron{transform:rotate(180deg)}
+.yk-menu__list{position:absolute;z-index:var(--yk-z-dropdown);width:max-content;min-width:var(--yk-size-panel-sm);max-width:min(var(--yk-size-panel-md), calc(100vw - 2 * var(--yk-space-4)));max-height:min(var(--yk-size-scroll-max), 70vh);margin:0;padding:var(--yk-space-1);overflow-y:auto;overscroll-behavior:contain;border:var(--yk-border-width-hairline) solid var(--yk-border-strong);border-radius:var(--yk-radius-md);background:var(--yk-surface);color:var(--yk-text);font-family:var(--yk-font-text);font-size:var(--yk-text-ui);line-height:var(--yk-leading-ui);letter-spacing:var(--yk-tracking-ui);font-weight:var(--yk-weight-regular);text-align:start;white-space:normal}
+.yk-menu[data-instant] .yk-menu__chevron{transition:none}
+.yk-menu { --yk-menu-x: calc(var(--yk-size-control-md) / 2); --yk-menu-y: var(--yk-menu-x); }
+.yk-menu__list { --yk-menu-ecart: calc(var(--yk-menu-y) + var(--yk-space-1)); }
+.yk-menu--bottom-start .yk-menu__list{top:calc(100% + var(--yk-space-1));left:0;transform-origin:var(--yk-menu-x) calc(-1 * var(--yk-menu-ecart))}
+.yk-menu--bottom-end .yk-menu__list{top:calc(100% + var(--yk-space-1));right:0;transform-origin:calc(100% - var(--yk-menu-x)) calc(-1 * var(--yk-menu-ecart))}
+.yk-menu--top-start .yk-menu__list{bottom:calc(100% + var(--yk-space-1));left:0;transform-origin:var(--yk-menu-x) calc(100% + var(--yk-menu-ecart))}
+.yk-menu--top-end .yk-menu__list{bottom:calc(100% + var(--yk-space-1));right:0;transform-origin:calc(100% - var(--yk-menu-x)) calc(100% + var(--yk-menu-ecart))}
+@media (prefers-reduced-motion: no-preference) {
+  .yk-menu:not([data-open]) > .yk-menu__list { transform: scale(.88); }
+}
+/* élément : 36 px au pointeur fin, 44 px au doigt */
+.yk-menu__item{position:relative;display:flex;align-items:center;gap:var(--yk-space-3);width:100%;min-height:var(--yk-size-control-sm);margin:0;padding:var(--yk-space-1) var(--yk-space-3);border:0;border-radius:var(--yk-radius-sm);background:transparent;color:var(--yk-text);font:inherit;letter-spacing:inherit;text-align:start;text-decoration:none;cursor:pointer;-webkit-user-select:none;user-select:none;transition:background-color var(--yk-duration-hover) var(--yk-ease-out),transform var(--yk-duration-press) var(--yk-ease-out)}
+@media (pointer:coarse){.yk-menu__item{min-height:var(--yk-size-control-md)}}
+.yk-menu__icon{display:inline-flex;flex:none;color:var(--yk-text-muted)}
+.yk-menu__icon svg{display:block;width:var(--yk-size-icon-sm);height:var(--yk-size-icon-sm)}
+.yk-menu__label{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+.yk-menu__kbd{flex:none;margin-left:auto;padding-left:var(--yk-space-4);font-family:var(--yk-font-mono);font-size:var(--yk-text-code);line-height:var(--yk-leading-code);letter-spacing:var(--yk-tracking-code);color:var(--yk-text-subtle);white-space:nowrap}
+/* survol (pointeur fin) : teinte papier ; focus clavier : la même teinte et le
+   contour bleu, tracé à l'intérieur pour ne pas mordre sur la ligne voisine */
+@media (hover:hover) and (pointer:fine){.yk-menu__item:hover:not([aria-disabled=true]){background:var(--yk-bg)}}
+.yk-menu__item[data-state=hover]{background:var(--yk-bg)}
+.yk-menu__item:focus-visible,.yk-menu__item[data-state=focus]{background:var(--yk-bg);outline:var(--yk-border-width-underline) solid var(--yk-focus);outline-offset:calc(var(--yk-border-width-underline) * -1)}
+.yk-menu__item:active:not([aria-disabled=true]),.yk-menu__item[data-state=active]{background:var(--yk-bg);transform:scale(var(--yk-press-scale))}
+/* destructif : le mot en rouge, l'icône aussi */
+.yk-menu__item--risk,.yk-menu__item--risk .yk-menu__icon{color:var(--yk-risk)}
+/* désactivé : gris, sans teinte au survol ; il reste atteignable aux flèches */
+.yk-menu__item[aria-disabled=true],.yk-menu__item[aria-disabled=true] .yk-menu__icon,.yk-menu__item[aria-disabled=true] .yk-menu__kbd{color:var(--yk-disabled-text);cursor:not-allowed}
+.yk-menu__sep{height:0;margin:var(--yk-space-1) calc(var(--yk-space-1) * -1);border:0;border-top:var(--yk-border-width-hairline) solid var(--yk-border)}
+/* @endblock */

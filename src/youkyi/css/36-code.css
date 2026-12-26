@@ -1,0 +1,16 @@
+/* @block code */
+/* Code en ligne : IBM Plex Mono à 92 % du texte qui l'entoure, sans fond ni
+   filet. Il ne se coupe pas : `sshd -T` coupé au tiret devient une autre
+   commande. Au-delà d'une quarantaine de caractères, passer au bloc de code.
+   Sous 640 px, il revient à la ligne plutôt que de faire déborder la page. */
+.yk-code,
+.yk-prose :not(pre) > code {
+  font-family: var(--yk-font-mono);
+  font-size: .92em;
+  white-space: nowrap;
+}
+@media (max-width: 639px) {
+  .yk-code,
+  .yk-prose :not(pre) > code { white-space: normal; overflow-wrap: anywhere; }
+}
+/* @endblock */

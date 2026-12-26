@@ -1,0 +1,69 @@
+/* ===== print ===== */
+/* youkyi · COUCHE PRINT (4.0)
+   Papier blanc de la couverture à la dernière page, encre, aucun aplat de
+   fond, aucun dégradé. Sur papier le plan est carré : le rayon est une règle
+   d'écran, toute l'échelle passe à 0 sauf `radius-full`, réservé aux formes
+   rondes par nature (pastille, anneau). L'échelle typographique passe en
+   POINTS ; le texte courant ne descend pas sous 10 pt. Les aplats qui portent
+   un sens (sévérité, marquage, statut, parts d'un graphique, bloc de code)
+   s'impriment tels quels. */
+@page yk-doc {
+  size: A4;
+  margin: 24mm 18mm 22mm;
+  @top-left { content: var(--yk-doc-id, ""); vertical-align: bottom; padding-bottom: 5mm; font-family: var(--yk-font-mono); font-size: 8pt; letter-spacing: .04em; color: var(--yk-text-subtle); }
+  @top-right { content: var(--yk-doc-marking, ""); vertical-align: bottom; padding-bottom: 5mm; font-family: var(--yk-font-mono); font-size: 12pt; font-weight: 500; color: var(--yk-text); }
+  @bottom-left { content: counter(page) " / " counter(pages); vertical-align: top; padding-top: 5mm; font-family: var(--yk-font-mono); font-size: 8pt; letter-spacing: .04em; color: var(--yk-text-subtle); }
+  @bottom-right { content: var(--yk-doc-marking, ""); vertical-align: top; padding-top: 5mm; font-family: var(--yk-font-mono); font-size: 12pt; font-weight: 500; color: var(--yk-text); }
+}
+@media print {
+  :root {
+    --yk-radius-xs: 0;
+    --yk-radius-sm: 0;
+    --yk-radius-md: 0;
+    --yk-radius-lg: 0;
+    --yk-radius-xl: 0;
+    --yk-radius-2xl: 0;
+    --yk-text-display: 36pt;
+    --yk-text-h1: 20pt;
+    --yk-text-h2: 14pt;
+    --yk-text-h3: 12pt;
+    --yk-text-lead: 11pt;
+    --yk-text-body: 10pt;
+    --yk-text-ui: 10pt;
+    --yk-text-small: 9pt;
+    --yk-text-caption: 8pt;
+    --yk-text-label: 7.5pt;
+    --yk-text-code: 8.5pt;
+  }
+  body { background: none; }
+  /* la feuille d'écran laisse place à la page */
+  .yk-doc { max-width: none; padding: 0; border: none; background: none; }
+  .yk-doc__running { display: none; }
+  .yk-doc__cover { padding: 24mm 0 0; break-after: page; }
+  .yk-doc__section { padding: 0 0 16pt; border-top: none; }
+  .yk-doc__stack { gap: 16pt; }
+  .yk-prose { max-width: none; }
+  /* coupures · un titre ne reste pas seul en bas de page, un constat ne se
+     coupe pas, une ligne de tableau non plus, l'en-tête de tableau se répète */
+  h1, h2, h3, h4, h5, h6, .yk-table__caption, .yk-chart__head { break-after: avoid; }
+  p, li { orphans: 3; widows: 3; }
+  .yk-finding, .yk-alert, .yk-card, .yk-chart, .yk-stat, .yk-marking-note, .yk-offer, .yk-schema__canvas, .yk-schema__result, .yk-schema__steps li { break-inside: avoid; }
+  .yk-table tr { break-inside: avoid; }
+  .yk-table thead { display: table-header-group; }
+  /* rien ne défile ni ne reste en place sur papier ; le code se replie */
+  .yk-table-scroll, .yk-codeblock__body, .yk-term__body { overflow: visible; }
+  .yk-table th, .yk-table td { position: static; white-space: normal; }
+  .yk-table :is(tbody, tfoot) :is(.yk-table__num, .yk-table__mono) { white-space: nowrap; }
+  .yk-codeblock__body code { min-width: 0; }
+  .yk-codeblock__text, .yk-term__body { white-space: pre-wrap; overflow-wrap: anywhere; }
+  /* ce qui ne sert qu'à l'écran */
+  .yk-chart__data, .yk-chart__tip, .yk-filters, .yk-schema__controls, .yk-schema__player, .yk-schema__invite, .yk-schema__note, .yk-schema__step svg { display: none; }
+  /* un schéma se pose sur le blanc du papier ; le mot garde son fond, sinon le trait le barre */
+  .yk-schema { --yk-bg: var(--yk-surface); }
+  .yk-schema__canvas { background: var(--yk-bg); }
+  .yk-schema .yk-schema__steps :is(b, .yk-schema__said, .yk-schema__bar) { margin-inline-start: 0; padding-inline-start: 0; }
+  /* le marquage à 12 pt, comme le recommande TLP 2.0 */
+  .yk-marking { height: auto; padding: 4pt 8pt; font-size: 12pt; }
+  /* aplats porteurs de sens : imprimés tels quels */
+  .yk-sev, .yk-marking, .yk-marker, .yk-finding__status, .yk-chart, .yk-stat__spark, .yk-codeblock, .yk-term, .yk-schema__canvas, .yk-schema__bar { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

@@ -1,0 +1,54 @@
+/* @block spinner */
+/* Indicateur de chargement : un point et sa traîne parcourent une orbite en 800 ms,
+   suivis d'une phrase qui dit ce qui charge. Trois tailles : 16, 20 et 32 px, la
+   dernière avec une planète au centre. Le signal est en encre, le bleu reste à
+   l'action. En ligne, la phrase suit le signal ; empilé, elle passe dessous, au
+   centre de la zone qui attend. */
+.yk-spinner {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--yk-space-2);
+  color: var(--yk-text);
+  font-family: var(--yk-font-text);
+  font-size: var(--yk-text-ui);
+  line-height: var(--yk-leading-ui);
+  letter-spacing: var(--yk-tracking-ui);
+  vertical-align: middle;
+}
+.yk-spinner__icon {
+  display: block;
+  flex: none;
+  width: var(--yk-size-icon);
+  height: var(--yk-size-icon);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  animation: yk-spinner-spin calc(var(--yk-duration-fade) * 4) linear infinite;
+}
+.yk-spinner--sm {
+  font-size: var(--yk-text-small);
+  line-height: var(--yk-leading-small);
+  letter-spacing: var(--yk-tracking-small);
+}
+.yk-spinner--sm .yk-spinner__icon { width: var(--yk-size-icon-sm); height: var(--yk-size-icon-sm); }
+/* 32 px : la taille d'une zone qui attend */
+.yk-spinner--lg { gap: var(--yk-space-3); }
+.yk-spinner--lg .yk-spinner__icon { width: var(--yk-size-icon-lg); height: var(--yk-size-icon-lg); stroke-width: 2; }
+/* empilé : le signal au-dessus, la phrase dessous, au centre de la zone */
+.yk-spinner--stacked {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--yk-space-3);
+  padding: var(--yk-space-6) var(--yk-space-4);
+  text-align: center;
+}
+@keyframes yk-spinner-spin { to { transform: rotate(360deg); } }
+@keyframes yk-spinner-fade { 50% { opacity: .35; } }
+/* mouvement réduit : la base coupe toute animation ; le signal garde ici un fondu
+   lent, sans rotation, dans les quatre composants, pour dire que l'attente continue */
+@media (prefers-reduced-motion: reduce) {
+  :is(.yk-spinner__icon, .yk-btn__spinner, .yk-search__spinner, .yk-skeleton__spinner) { animation: yk-spinner-fade calc(var(--yk-duration-fade) * 8) var(--yk-ease-in-out) infinite !important; }
+}
+/* @endblock */

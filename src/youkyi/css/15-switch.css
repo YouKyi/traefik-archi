@@ -1,0 +1,33 @@
+/* @block switch */
+/* Interrupteur · un réglage qui s'applique tout de suite. Piste pleine de
+   44 × 24 px, grise éteinte, bleue allumée ; pouce blanc de 18 px (les trois
+   quarts de la piste), qui glisse de 20 px au geste, sans rebond. Même ligne
+   que la case à cocher : 28 px, 44 px au doigt. */
+.yk-switch{position:relative;display:inline-flex;align-items:flex-start;gap:var(--yk-space-2);padding-block:calc((var(--yk-size-control-xs) - 1lh) / 2);font-family:var(--yk-font-text);font-size:var(--yk-text-ui);line-height:var(--yk-leading-ui);letter-spacing:var(--yk-tracking-ui);color:var(--yk-text);cursor:pointer;-webkit-user-select:none;user-select:none}
+.yk-switch__input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:inherit}
+.yk-switch__track{position:relative;flex:none;width:var(--yk-size-control-md);height:var(--yk-size-badge);margin-top:calc((1lh - var(--yk-size-badge)) / 2);border-radius:var(--yk-radius-full);background:var(--yk-border-control);transition:background-color var(--yk-duration-hover) var(--yk-ease-out)}
+@property --yk-switch-course { syntax: "<number>"; inherits: false; initial-value: 0; }
+.yk-switch__track::after{content:"";position:absolute;top:calc(var(--yk-size-badge) / 8);left:calc(var(--yk-size-badge) / 8);width:calc(var(--yk-size-badge) * .75);height:calc(var(--yk-size-badge) * .75);border-radius:var(--yk-radius-full);background:var(--yk-surface);--yk-switch-course:0}
+/* Les deux extrémités sont rondes, même si on inverse le geste en chemin. */
+@media (prefers-reduced-motion: no-preference) {
+  .yk-switch__track::after {
+    --yk-etirement: sin(var(--yk-switch-course) * 180deg);
+    scale: calc(1 + .32 * var(--yk-etirement)) calc(1 - .13 * var(--yk-etirement));
+    transition: translate var(--yk-duration-panel) var(--yk-ease-in-out), --yk-switch-course var(--yk-duration-panel) linear;
+  }
+}
+/* allumé : piste bleue, pouce à droite */
+.yk-switch__input:checked+.yk-switch__track{background:var(--yk-action)}
+.yk-switch__input:checked+.yk-switch__track::after{translate:calc(var(--yk-size-control-md) - var(--yk-size-badge));--yk-switch-course:1}
+@media (hover:hover) and (pointer:fine){
+.yk-switch:hover .yk-switch__input:enabled:checked+.yk-switch__track{background:var(--yk-action-hover)}
+}
+.yk-switch[data-state=hover] .yk-switch__input:checked+.yk-switch__track{background:var(--yk-action-hover)}
+.yk-switch__input:focus-visible+.yk-switch__track,.yk-switch[data-state=focus] .yk-switch__track{outline:var(--yk-border-width-underline) solid var(--yk-focus);outline-offset:2px}
+/* désactivé : piste grise claire dans les deux positions, libellé gris */
+.yk-switch:has(.yk-switch__input:disabled){color:var(--yk-disabled-text);cursor:not-allowed}
+.yk-switch__input:disabled+.yk-switch__track{background:var(--yk-disabled-bg)}
+@media (pointer:coarse){
+.yk-switch{padding-block:calc((var(--yk-size-target-min) - 1lh) / 2)}
+}
+/* @endblock */

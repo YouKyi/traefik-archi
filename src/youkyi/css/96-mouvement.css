@@ -1,0 +1,70 @@
+/* @block mouvement */
+/* Les flottants ancrés gardent leur origine et leur durée dans les deux sens.
+   Seule la disparition visuelle attend la fin du fondu. */
+.yk-menu__list,
+.yk-popover__panel,
+.yk-tooltip__bubble {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: scale(var(--yk-press-scale));
+  transition: opacity var(--yk-duration-popover) var(--yk-ease-out),
+              transform var(--yk-duration-popover) var(--yk-ease-out),
+              visibility 0s linear var(--yk-duration-popover);
+}
+.yk-menu[data-open] > .yk-menu__list,
+.yk-popover[data-open] > .yk-popover__panel,
+.yk-tooltip[data-open] > .yk-tooltip__bubble {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: none;
+  transition-delay: 0s;
+}
+.yk-combobox[data-instant] .yk-combobox__option,
+.yk-menu[data-instant] > .yk-menu__list,
+.yk-menu:has(.yk-menu__item:focus-visible) .yk-menu__item,
+.yk-popover[data-instant] > .yk-popover__panel,
+.yk-tooltip[data-instant] > .yk-tooltip__bubble { transition: none; }
+
+/* Au clavier les deux choix, celui que l'on quitte et le nouveau, changent ensemble. */
+:is(.yk-btn, .yk-pressable, .yk-tag, .yk-codecopy, .yk-kv__copy, .yk-undo__back,
+    .yk-dialog__close, .yk-toast__close, .yk-banner__close, .yk-search__clear,
+    .yk-pagination__page, .yk-menu__item):focus-visible,
+.yk-table thead:has(.yk-table__sort:focus-visible) .yk-table__sort,
+.yk-table--selectable:has(.yk-table__select :focus-visible) tbody tr > *,
+.yk-check__input:focus-visible + .yk-check__box,
+.yk-switch__input:focus-visible + .yk-switch__track,
+.yk-switch__input:focus-visible + .yk-switch__track::after,
+.yk-radio__input:focus-visible + .yk-radio__circle,
+.yk-radio__input:focus-visible + .yk-radio__circle::after,
+.yk-fieldset:has(.yk-radio__input:focus-visible) .yk-radio__circle,
+.yk-fieldset:has(.yk-radio__input:focus-visible) .yk-radio__circle::after,
+.yk-segmented__track:has(:focus-visible) .yk-segmented__face,
+.yk-tabs:has(.yk-tabs__tab:focus-visible) .yk-tabs__tab,
+.yk-filters:has(.yk-filters__option:focus-visible) .yk-filters__option,
+.yk-toc__link:focus-visible,
+.yk-accordion__summary:focus-visible .yk-accordion__icon,
+.yk-sidebar__toggle:focus-visible .yk-sidebar__chevron,
+.yk-toc__summary:focus-visible .yk-toc__chevron,
+.yk-partners__link:focus-visible .yk-partners__logo {
+  --yk-press-scale: 1;
+  transition-duration: 0s;
+}
+
+/* La fin du fondu doit encore différer display, overlay ou visibility. */
+:is(.yk-dialog, .yk-drawer):not([open]),
+:is(.yk-dialog, .yk-drawer):not([open])::backdrop { pointer-events: none; }
+@media (prefers-reduced-motion: reduce) {
+  .yk-switch__track::after,
+  .yk-menu__chevron, .yk-accordion__icon, .yk-sidebar__chevron, .yk-toc__chevron {
+    transition: none;
+  }
+  .yk-toast, .yk-dialog, .yk-drawer,
+  .yk-menu__list:not(:where(.yk-nav__group > *)),
+  .yk-popover__panel,
+  .yk-tooltip__bubble {
+    transform: none !important;
+  }
+}
+/* @endblock */

@@ -1,0 +1,24 @@
+/* @block lockup */
+/* Le logo : le Y, puis le nom « youkyi ». Une seule construction, en em du corps du nom :
+   le Y mesure 1,2 fois le corps (1,2em de haut, 1,2em × 128/180 de large) ;
+   l'écart vaut un tiers de la largeur du Y ; la zone de protection vaut la largeur du Y.
+   Le nom : Geist, minuscules, lettres resserrées de 0,05em, gras sur papier, demi-gras sur
+   fond sombre. Pas de tiret bas. Le corps du nom ne descend pas sous 20 px à l'écran. */
+.yk-lockup{display:inline-flex;flex-direction:column;align-items:flex-start;font-size:24px;color:var(--yk-text)}
+.yk-lockup--sm{font-size:20px}
+.yk-lockup--lg{font-size:32px}
+.yk-lockup__logo{display:inline-flex;align-items:center;gap:calc(1.2em * 128 / 540)}
+.yk-lockup__mark{width:calc(1.2em * 128 / 180);height:1.2em}
+.yk-lockup__name{font-family:var(--yk-font-brand);font-size:1em;line-height:1;letter-spacing:-.05em;font-weight:var(--yk-weight-bold);white-space:nowrap}
+/* phrase sous le logo : absente par défaut */
+.yk-lockup__baseline{margin-top:var(--yk-space-2);font-family:var(--yk-font-mono);font-size:var(--yk-text-label);line-height:var(--yk-leading-label);letter-spacing:var(--yk-tracking-label);text-transform:uppercase;color:var(--yk-text-muted);white-space:nowrap}
+/* sur fond sombre (bandeau, aplat bleu) : blanc, nom en demi-gras */
+.yk-lockup--white{color:var(--yk-on-dark)}
+.yk-lockup--white .yk-lockup__name{font-weight:var(--yk-weight-semibold)}
+.yk-lockup--white .yk-lockup__baseline{color:var(--yk-on-dark)}
+/* variante : le Y en couleur, le nom inchangé. Jamais sur l'aplat bleu. */
+.yk-lockup--accent .yk-lockup__mark{color:var(--yk-action)}
+.yk-lockup--white.yk-lockup--accent .yk-lockup__mark{color:var(--yk-mark-on-dark)}
+/* zone de protection rendue visible en marge : la largeur du Y tout autour */
+.yk-lockup--clearspace{padding:calc(1.2em * 128 / 180)}
+/* @endblock */

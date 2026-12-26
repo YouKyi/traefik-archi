@@ -1,0 +1,100 @@
+/* youkyi · design system · bundle.css
+   Les valeurs vivent dans tokens.json (tokens.css, chargé avant ce fichier).
+   Ici : la base, puis un bloc par composant, puis la couche d'impression.
+
+   Convention : bloc `.yk-btn`, variante `.yk-btn--primary`, élément `.yk-btn__icon`.
+   Un état se fige pour la documentation avec `data-state="hover|active|focus"`.
+   Le survol n'existe que pour un pointeur fin. L'élévation classique et la matière yk-glass restent dans leurs feuilles dédiées.
+   Les marqueurs `@block` et `@endblock` délimitent le style de chaque composant : ne pas les retirer. */
+
+/* Sous 640 px, les titres se réduisent. */
+@media (max-width: 639px) {
+  :root { --yk-text-display: 34px; --yk-text-h1: 28px; --yk-text-h2: 24px; --yk-text-lead: 16px; }
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+
+body {
+  background: var(--yk-bg);
+  color: var(--yk-text);
+  font-family: var(--yk-font-text);
+  font-size: var(--yk-text-body);
+  line-height: var(--yk-leading-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Titres : Inter 600. Le corps, l'interligne et l'interlettrage viennent toujours du même style. */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--yk-font-text);
+  font-weight: var(--yk-weight-semibold);
+  margin: 0 0 .4em;
+  color: var(--yk-text);
+  text-wrap: pretty;
+}
+h1 { font-size: var(--yk-text-h1); line-height: var(--yk-leading-h1); letter-spacing: var(--yk-tracking-h1); }
+h2 { font-size: var(--yk-text-h2); line-height: var(--yk-leading-h2); letter-spacing: var(--yk-tracking-h2); }
+h3 { font-size: var(--yk-text-h3); line-height: var(--yk-leading-h3); letter-spacing: var(--yk-tracking-h3); }
+h4 { font-size: var(--yk-text-lead); line-height: var(--yk-leading-lead); }
+h5, h6 { font-size: var(--yk-text-ui); line-height: var(--yk-leading-ui); }
+
+p { margin: 0 0 1em; }
+
+/* Lien : texte en encre, souligné dans la couleur d'action. Un lien de composant porte une classe et gère son état. */
+a { color: inherit; text-decoration: none; }
+a:not([class]) {
+  color: var(--yk-text);
+  text-decoration: underline;
+  text-decoration-color: var(--yk-action);
+  text-decoration-thickness: var(--yk-border-width-underline);
+  text-underline-offset: .22em;
+  transition: color var(--yk-duration-hover) var(--yk-ease-out);
+}
+@media (hover:hover) and (pointer:fine) { a:not([class]):hover { color: var(--yk-action); } }
+
+code, kbd, samp { font-family: var(--yk-font-mono); font-size: .92em; }
+input::placeholder, textarea::placeholder { color: var(--yk-text-subtle); opacity: 1; }
+
+/* Tout élément pressable répond à l'appui, à la pression et non au relâchement. */
+.yk-pressable { transition: transform var(--yk-duration-press) var(--yk-ease-out); }
+.yk-pressable:active { transform: scale(var(--yk-press-scale)); }
+
+/* Focus au clavier : un trait plein, décalé. Jamais un halo. */
+:where(a, button, [role="button"], input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: var(--yk-border-width-underline) solid var(--yk-focus);
+  outline-offset: 2px;
+}
+
+/* Étiquette en capitales : une donnée, pas un titre. */
+.yk-kicker {
+  font-family: var(--yk-font-mono);
+  font-size: var(--yk-text-label);
+  line-height: var(--yk-leading-label);
+  letter-spacing: var(--yk-tracking-label);
+  text-transform: uppercase;
+  color: var(--yk-text-subtle);
+}
+
+/* Dans l’interface, Geist est réservé au nom youkyi. Les titres Open Graph sont intégrés aux images. */
+.yk-wordmark {
+  font-family: var(--yk-font-brand);
+  font-weight: var(--yk-weight-bold);
+  letter-spacing: -.05em;
+  color: var(--yk-text);
+}
+
+/* Cadre de page : un contenu de 1100 px au plus, des marges qui se resserrent sous 640 px. */
+.yk-container { width: 100%; max-width: var(--yk-size-container); margin-inline: auto; padding-inline: var(--yk-space-6); }
+@media (max-width: 639px) { .yk-container { padding-inline: var(--yk-space-4); } }
+
+/* Texte réservé aux lecteurs d'écran. */
+.yk-sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+
+::selection { background: var(--yk-text); color: var(--yk-bg); }
+
+/* Mouvement réduit : plus de déplacement ni d'échelle, il ne reste que les fondus. */
+@media (prefers-reduced-motion: reduce) {
+  :root { --yk-press-scale: 1; }
+  *, *::before, *::after { animation: none !important; }
+}
